@@ -2,11 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<!-- Google Analytics (GA4) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-NE6ZZ3H349"></script>
+<!-- Google Analytics (GA4), with consent mode: off by default in Europe until a visitor agrees -->
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+  gtag('consent', 'default', {analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+  try { const c = localStorage.getItem('kz-consent'); if (c) gtag('consent', 'update', {analytics_storage: c === 'yes' ? 'granted' : 'denied'}); } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NE6ZZ3H349"></script>
+<script>
   gtag('js', new Date());
   gtag('config', 'G-NE6ZZ3H349');
 </script>
@@ -412,7 +417,7 @@
           <p class="intercept-line" id="intercept-line">"Want to hear it first, Topside? Scratch your name on the board. One message comes down the wire when the line opens. Only one. Brotherhood don't waste breath."</p>
           <audio id="intercept-audio" preload="metadata" src="assets/vo/ezra_intercept.mp3"></audio>
         </div>
-        <form class="notify-form" id="notify-form" action="https://formsubmit.co/FORM_ALIAS" method="POST">
+        <form class="notify-form" id="notify-form" action="https://formsubmit.co/hello@kezline.com" method="POST">
           <label class="sr" for="notify-email">Your email</label>
           <div class="kzl-field" id="kzl-field">
             <img class="kzl-gem" src="assets/units/kez_crystal.webp" alt="" width="46" height="40" loading="lazy">
@@ -1019,7 +1024,7 @@ for (const car of document.querySelectorAll('.carousel')) {
     btn.disabled = true;
     scramble(status, 'Sending…', 200);
     try {
-      const r = await fetch('https://formsubmit.co/ajax/FORM_ALIAS', {
+      const r = await fetch('https://formsubmit.co/ajax/hello@kezline.com', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(Object.fromEntries(new FormData(form)))
@@ -1044,6 +1049,23 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener('c
   window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   history.replaceState(null, '', location.pathname);
 }));
+</script>
+<div class="cookie-note" id="cookie-note" role="dialog" aria-label="Cookies" hidden>
+  <p>kezline.com uses Google Analytics cookies to count visits. <a href="/privacy#analytics">Details</a></p>
+  <div class="cookie-btns"><button type="button" data-c="no">Decline</button><button type="button" data-c="yes" class="on">Accept</button></div>
+</div>
+<script>
+{
+  const box = document.getElementById('cookie-note');
+  let seen = null; try { seen = localStorage.getItem('kz-consent'); } catch (e) {}
+  if (!seen) box.hidden = false;
+  box.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const yes = b.dataset.c === 'yes';
+    try { localStorage.setItem('kz-consent', yes ? 'yes' : 'no'); } catch (e) {}
+    gtag('consent', 'update', {analytics_storage: yes ? 'granted' : 'denied'});
+    box.hidden = true;
+  }));
+}
 </script>
 </body>
 </html>
