@@ -511,7 +511,7 @@ function scramble(el, text, ms = 380) {
   originals.slice(0, 2).forEach((sc) => { const c = sc.cloneNode(true); c.classList.remove('is-on'); c.dataset.clone = '1'; c.querySelectorAll('img').forEach((im) => im.alt = ''); track.appendChild(c); });
   const slides = [...track.querySelectorAll('.screen')];
   const GAP = 22;
-  const DWELL = 5200;
+  const DWELL = 8700;  // 40% slower than the first cut (5200)
   let at = 0, pos = 0, timer = null, seen = false, held = false;
   list.style.setProperty('--dwell', DWELL + 'ms');
   steps.forEach((li) => { li.tabIndex = 0; li.setAttribute('role', 'button'); });
