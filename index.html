@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KEZLINE: a strategy war on a mining moon</title>
+<meta name="description" content="Kesserite grows back where you cut it, and three armies want it. KEZLINE is a turn-based base-building war for Android tablets and phones, by Jack Artisan.">
+<meta property="og:title" content="KEZLINE">
+<meta property="og:description" content="The war awaits your orders. A base-building strategy war on a mining moon, for Android.">
+<meta property="og:image" content="https://kezline.com/assets/og.jpg">
+<meta property="og:url" content="https://kezline.com/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0b0c0a">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/oxanium-800.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="nav" id="top">
+  <a class="nav-brand" href="#top" aria-label="KEZLINE home">
+    <img src="assets/icon-192.png" alt="" width="40" height="40">
+    <span>KEZLINE</span>
+  </a>
+  <nav aria-label="Sections">
+    <a href="#trailer">Trailer</a>
+    <a href="#play">How to play</a>
+    <a href="#campaigns">Campaigns</a>
+    <a href="#shots">Shots</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero" aria-labelledby="hero-title">
+  <video class="hero-video" autoplay muted loop playsinline preload="auto" poster="assets/hero.jpg" aria-hidden="true">
+    <source src="assets/hero.mp4" type="video/mp4">
+  </video>
+  <div class="hero-shade" aria-hidden="true"></div>
+  <div class="kez-glow" aria-hidden="true"></div>
+  <div class="flash" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <h1 id="hero-title"><img class="wordmark" src="assets/wordmark.webp" alt="KEZLINE" width="1200" height="593"></h1>
+    <p class="tagline"><img src="assets/tagline.webp" alt="The war awaits your orders" width="1400" height="60"></p>
+    <p class="hero-sub"><span class="hook">Kesserite grows back where you cut it, and that makes it worth killing for.</span> <span class="how">Build a base, mine the crystal and take the line, one round at a time.</span></p>
+    <div class="hero-actions">
+      <a class="btn btn-gold" href="#trailer"><svg class="play-ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M10 7.8v8.4l6.6-4.2z"/></svg>Watch the trailer</a>
+      <span class="btn btn-soon">In development for Android</span>
+    </div>
+  </div>
+  <a class="scroll-cue" href="#trailer" aria-label="Scroll to the trailer"><span></span></a>
+</section>
+
+<section class="trailer" id="trailer" aria-labelledby="trailer-title">
+  <div class="wrap">
+    <h2 id="trailer-title">The trailer</h2>
+    <p class="lede center">Thirty seconds of the war for Kesserite, told by three of its voices: Cassia Wren, Deadlight and Brother Ezra.</p>
+    <div class="video-frame">
+      <video controls preload="metadata" poster="assets/trailer-poster.jpg">
+        <source src="assets/kezline-trailer.mp4" type="video/mp4">
+        Your browser can't play this video.
+      </video>
+    </div>
+  </div>
+</section>
+
+<section class="play" id="play" aria-labelledby="play-title">
+  <div class="wrap play-grid">
+    <div class="play-head">
+      <h2 id="play-title" class="one-line">How a round goes</h2>
+      <p class="lede">Both sides plan at the same moment, then everything happens at once. No rushing, no clicking faster than the other guy: just the call you make and what comes of it.</p>
+    </div>
+    <ol class="steps" id="round-steps">
+      <li class="is-on" data-step="0">
+        <span class="kzl-num" aria-hidden="true"><b>01</b></span>
+        <h3>Give orders</h3>
+        <p>Tap a unit, then where it goes, or drag it there. Draw a loop round a squad to move them together.</p>
+        <i class="step-bar" aria-hidden="true"></i>
+      </li>
+      <li data-step="1">
+        <span class="kzl-num" aria-hidden="true"><b>02</b></span>
+        <h3>Hit READY</h3>
+        <p>Your half of the crest when you're done. Theirs lights once the enemy has finished thinking.</p>
+        <i class="step-bar" aria-hidden="true"></i>
+      </li>
+      <li data-step="2">
+        <span class="kzl-num" aria-hidden="true"><b>03</b></span>
+        <h3>Watch it play out</h3>
+        <p>Everyone moves, then everyone fires. Crags and ruins block the shot; rockets arc over them.</p>
+        <i class="step-bar" aria-hidden="true"></i>
+      </li>
+      <li data-step="3">
+        <span class="kzl-num" aria-hidden="true"><b>04</b></span>
+        <h3>Take the ground</h3>
+        <p>Destroy their HQ or leave them nothing to fight with. Finish fast for three stars.</p>
+        <i class="step-bar" aria-hidden="true"></i>
+      </li>
+    </ol>
+    <figure class="tablet" id="round-screen">
+      <div class="reel">
+        <div class="reel-track">
+          <div class="screen is-on" data-step="0">
+            <img src="assets/round/orders.webp" alt="Orders on the board: move paths drawn in blue, Brotherhood targets marked in red" width="1600" height="900" loading="lazy">
+            <span class="kzl-num slide-num" aria-hidden="true"><b>01</b></span>
+            <div class="crt" aria-hidden="true"></div>
+          </div>
+          <div class="screen" data-step="1">
+            <img src="assets/round/ready.webp" alt="READY pressed: your half of the crest says WAIT while theirs still PLANS" width="1600" height="900" loading="lazy">
+            <div class="lens" aria-hidden="true"><img src="assets/round/ready_crest.webp" alt="" width="412" height="124" loading="lazy"></div>
+            <span class="kzl-num slide-num" aria-hidden="true"><b>02</b></span>
+            <div class="crt" aria-hidden="true"></div>
+          </div>
+          <div class="screen" data-step="2">
+            <img src="assets/round/fight.webp" alt="The round playing out: shells and rifle fire between Coalition and Brotherhood squads" width="1600" height="900" loading="lazy">
+            <span class="kzl-num slide-num" aria-hidden="true"><b>03</b></span>
+            <div class="crt" aria-hidden="true"></div>
+          </div>
+          <div class="screen" data-step="3">
+            <img src="assets/round/victory.webp" alt="Victory: mission accomplished with three stars and the battle report" width="1600" height="900" loading="lazy">
+            <span class="kzl-num slide-num" aria-hidden="true"><b>04</b></span>
+            <div class="crt" aria-hidden="true"></div>
+          </div>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="kez" aria-labelledby="kez-title">
+  <div class="wrap">
+    <h2 id="kez-title">Kez is King</h2>
+    <p class="lede"><span>Everything costs KZL, and KZL only comes from Kez crystal.</span> <span>Mine it, haul it home, then spend it on troops, tanks and walls before your field runs dry.</span></p>
+    <div class="rules-row">
+      <div class="rule">
+        <img src="assets/units/kez_crystal.webp" alt="" loading="lazy">
+        <div><h3>Mining</h3><p>Harvesters dig fifty Kez a round and drive each load home without being told.</p></div>
+      </div>
+      <div class="rule">
+        <img src="assets/units/smelter.webp" alt="" loading="lazy">
+        <div><h3>Smelting</h3><p>Every load that reaches your base turns into KZL. Lose a full harvester and the haul goes too.</p></div>
+      </div>
+      <div class="rule">
+        <img src="assets/units/plant.webp" alt="" loading="lazy">
+        <div><h3>Contracts</h3><p>Some stops, the Concern sells shortcuts. Every deal comes with a price.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sides" aria-labelledby="sides-title">
+  <div class="wrap">
+    <h2 id="sides-title">Three sides. One moon.</h2>
+    <p class="lede">You'll fight for the Coalition, then the Brotherhood, then both at once. The Concern just sends the invoice.</p>
+    <p class="hint">Tap or hover over a unit to see what it does.</p>
+    <div class="side-grid">
+      <article class="side side-coalition">
+        <div class="side-art"><img src="assets/sides/coalition_art.webp" alt="Coalition armour rolling along the pipeline" loading="lazy"><span class="side-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="side-emblem-wrap"><img class="side-emblem" src="assets/sides/coalition.webp" alt="" loading="lazy"><i class="side-ring"></i><i class="side-ring"></i></div>
+        <div class="side-body">
+          <h3>The Coalition</h3>
+          <p class="motto">"Hold the line."</p>
+          <p>The old colonial order. Tough armour, slow and expensive, and it never gives ground cheaply.</p>
+        </div>
+        <ul class="units">
+          <li tabindex="0"><img src="assets/units/coalition_rifleman.webp" alt="" loading="lazy"><span>Trooper</span><p class="tip" role="tooltip">Infantry. Holds ground and takes cover.</p></li>
+          <li tabindex="0"><img src="assets/units/coalition_rocket_squad.webp" alt="" loading="lazy"><span>Lancer Team</span><p class="tip" role="tooltip">Anti-vehicle rockets that arc over cover.</p></li>
+          <li tabindex="0"><img src="assets/units/coalition_battle_tank.webp" alt="" loading="lazy"><span>Warden Tank</span><p class="tip" role="tooltip">Heavy armour. Needs a Motor Pool.</p></li>
+          <li tabindex="0"><img src="assets/units/coalition_harvester.webp" alt="" loading="lazy"><span>Kez Crawler</span><p class="tip" role="tooltip">Mines Kez and hauls it home on its own.</p></li>
+        </ul>
+      </article>
+      <article class="side side-brotherhood">
+        <div class="side-art"><img src="assets/sides/brotherhood_art.webp" alt="Brotherhood miners raising their banner over a captured pump station" loading="lazy"><span class="side-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="side-emblem-wrap"><img class="side-emblem" src="assets/sides/brotherhood.webp" alt="" loading="lazy"><i class="side-ring"></i><i class="side-ring"></i></div>
+        <div class="side-body">
+          <h3>The Brotherhood</h3>
+          <p class="motto">"Dug it, keep it."</p>
+          <p>The miners who dug the Kez out of this rock. Fast and cheap, with nothing left to lose.</p>
+        </div>
+        <ul class="units">
+          <li tabindex="0"><img src="assets/units/brotherhood_militant.webp" alt="" loading="lazy"><span>Militant</span><p class="tip" role="tooltip">Infantry, cheap and quick to field.</p></li>
+          <li tabindex="0"><img src="assets/units/brotherhood_rocket_cell.webp" alt="" loading="lazy"><span>Rocket Cell</span><p class="tip" role="tooltip">Anti-vehicle, built from scrap.</p></li>
+          <li tabindex="0"><img src="assets/units/brotherhood_raider_buggy.webp" alt="" loading="lazy"><span>Scrap Runner</span><p class="tip" role="tooltip">A fast raider. Hits and is gone.</p></li>
+          <li tabindex="0"><img src="assets/units/brotherhood_harvester.webp" alt="" loading="lazy"><span>Kez Mule</span><p class="tip" role="tooltip">The crews' harvester: patched, loud, still digging.</p></li>
+        </ul>
+      </article>
+      <article class="side side-concern">
+        <div class="side-art"><img src="assets/sides/concern_art.webp" alt="Concern hover tanks gliding over a chemical lake" loading="lazy"><span class="side-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
+        <div class="side-emblem-wrap"><img class="side-emblem" src="assets/sides/concern.webp" alt="" loading="lazy"><i class="side-ring"></i><i class="side-ring"></i></div>
+        <div class="side-body">
+          <h3>The Concern</h3>
+          <p class="motto">"Everything has a price."</p>
+          <p>A corporate remnant with deep pockets. To them Kez is only stock, and the army is for hire.</p>
+        </div>
+        <ul class="units">
+          <li tabindex="0"><img src="assets/units/concern_contractor.webp" alt="" loading="lazy"><span>Contractor</span><p class="tip" role="tooltip">Contract infantry, paid by the hour.</p></li>
+          <li tabindex="0"><img src="assets/units/concern_rocket_team.webp" alt="" loading="lazy"><span>Rocket Team</span><p class="tip" role="tooltip">Anti-vehicle, corporate issue.</p></li>
+          <li tabindex="0"><img src="assets/units/concern_hover_tank.webp" alt="" loading="lazy"><span>Glide Tank</span><p class="tip" role="tooltip">Heavy armour that floats over the flats.</p></li>
+          <li tabindex="0"><img src="assets/units/concern_harvester.webp" alt="" loading="lazy"><span>Kez Skimmer</span><p class="tip" role="tooltip">Strips a field clean, quietly and fast.</p></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="voices" aria-labelledby="voices-title">
+  <div class="wrap">
+    <h2 id="voices-title">Radio voices</h2>
+    <p class="lede">Who's in your ear, and who you're listening in on.</p>
+    <ul class="voice-list">
+      <li><button class="voice-play" type="button" data-src="assets/vo/wren.mp3" data-tone="concern" data-line="My wall, my rules. You are welcome to knock, darling. Nobody will answer." aria-label="Play Cassia Wren"><img src="assets/voices/wren.jpg" alt="" loading="lazy"><span class="vp-pill" aria-hidden="true"><i class="vp-mark"></i><span class="vp-meter"><i></i><i></i><i></i><i></i><i></i></span><span class="vp-time">0:07</span></span></button><h3>Cassia Wren</h3><p><span>The Concern's smile.</span> <span>Sweet, and always paid.</span></p></li>
+      <li><button class="voice-play" type="button" data-src="assets/vo/ezra.mp3" data-tone="brotherhood" data-line="Twenty years we hauled for rations. Now we haul for us." aria-label="Play Brother Ezra"><img src="assets/voices/foreman.jpg" alt="" loading="lazy"><span class="vp-pill" aria-hidden="true"><i class="vp-mark"></i><span class="vp-meter"><i></i><i></i><i></i><i></i><i></i></span><span class="vp-time">0:06</span></span></button><h3>Brother Ezra</h3><p><span>The Foreman.</span> <span>Preaches on the open band.</span></p></li>
+      <li><button class="voice-play" type="button" data-src="assets/vo/crowe.mp3" data-tone="brotherhood" data-line="Oh, well played. Truly. Topside will pin a ribbon on you, and bill you for the ribbon." aria-label="Play Fintan Crowe"><img src="assets/voices/organiser.jpg" alt="" loading="lazy"><span class="vp-pill" aria-hidden="true"><i class="vp-mark"></i><span class="vp-meter"><i></i><i></i><i></i><i></i><i></i></span><span class="vp-time">0:09</span></span></button><h3>Fintan Crowe</h3><p><span>The organiser.</span> <span>Never calls for nothing.</span></p></li>
+      <li><button class="voice-play" type="button" data-src="assets/vo/deadlight.mp3" data-tone="coalition" data-line="The rig that broke through and started all of this. It is still turning. Nobody up top will say why." aria-label="Play Deadlight"><img src="assets/voices/deadlight.jpg" alt="" loading="lazy"><span class="vp-pill" aria-hidden="true"><i class="vp-mark"></i><span class="vp-meter"><i></i><i></i><i></i><i></i><i></i></span><span class="vp-time">0:07</span></span></button><h3>Deadlight</h3><p><span>Your field officer.</span> <span>Calls it straight.</span></p></li>
+      <li><button class="voice-play" type="button" data-src="assets/vo/vance.mp3" data-tone="coalition" data-line="Command wants the organiser alive. Command is not out here. Use your judgement." aria-label="Play Col. Aldric Vance"><img src="assets/voices/vance.jpg" alt="" loading="lazy"><span class="vp-pill" aria-hidden="true"><i class="vp-mark"></i><span class="vp-meter"><i></i><i></i><i></i><i></i><i></i></span><span class="vp-time">0:07</span></span></button><h3>Col. Aldric Vance</h3><p><span>Signs every order.</span> <span>None of them easy.</span></p></li>
+      <li><button class="voice-play" type="button" data-src="assets/vo/linecommand.mp3" data-tone="coalition" data-line="Vance. Stand your men down and you'll hang alone. That's the generous offer." aria-label="Play Line Command"><img src="assets/voices/linecommand.jpg" alt="" loading="lazy"><span class="vp-pill" aria-hidden="true"><i class="vp-mark"></i><span class="vp-meter"><i></i><i></i><i></i><i></i><i></i></span><span class="vp-time">0:06</span></span></button><h3>Line Command</h3><p><span>Coalition HQ.</span> <span>Your briefings start here.</span></p></li>
+    </ul>
+    <div class="voice-now" id="voice-now" aria-live="polite"><span class="vn-who">Tap a face to tune in</span><p class="vn-line"></p></div>
+  </div>
+</section>
+
+<section class="campaigns" id="campaigns" aria-labelledby="campaigns-title">
+  <div class="wrap">
+    <h2 id="campaigns-title">Campaigns</h2>
+    <p class="lede">One war, told from every side. Each campaign opens when the last is won.</p>
+  </div>
+  <div class="wrap camp-list">
+    <article class="camp camp-1" aria-label="First campaign: The Kesserite Pipeline">
+      <div class="camp-hero">
+        <div class="camp-rail"><span class="camp-diamond" aria-hidden="true"><b>I</b></span><span class="camp-word">First campaign</span></div>
+        <div class="camp-views">
+          <img class="camp-view is-on" src="assets/camps/act1.webp" alt="The campaign map" loading="lazy">
+          <img class="camp-view" data-src="assets/camps/big/m2.webp" alt="Stop 2, Green Gold">
+          <img class="camp-view" data-src="assets/camps/big/m4.webp" alt="Stop 4, Hold the Line">
+          <img class="camp-view" data-src="assets/camps/big/m6.webp" alt="Stop 6, Hammerfall">
+          <img class="camp-view" data-src="assets/camps/big/m8.webp" alt="Stop 8, Shrine of Rust">
+          <p class="camp-caption" aria-live="polite"><b>Map</b><span>The full route</span></p>
+        </div>
+        <div class="camp-body">
+          <img class="camp-title" src="assets/camps/act1_title.webp" alt="The Kesserite Pipeline" loading="lazy">
+          <p class="camp-side"><img src="assets/sides/coalition.webp" alt="">As the Coalition</p>
+          <p class="camp-blurb">The Brotherhood has cut the Kezline and dug in along it. Take it back one station at a time, all the way up to their shrine.</p>
+          <p class="pips" aria-label="10 stops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>10 stops</b></p>
+          <div class="camp-thumbs" role="group" aria-label="Pictures from this campaign">
+            <button type="button" class="thumb is-on" aria-pressed="true" data-cap="Map" data-sub="The full route"><img src="assets/camps/thumbs/act1.webp" alt="" loading="lazy"><span class="sr">The campaign map</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 2" data-sub="Green Gold"><img src="assets/camps/thumbs/m2.webp" alt="" loading="lazy"><span class="sr">Stop 2, Green Gold</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 4" data-sub="Hold the Line"><img src="assets/camps/thumbs/m4.webp" alt="" loading="lazy"><span class="sr">Stop 4, Hold the Line</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 6" data-sub="Hammerfall"><img src="assets/camps/thumbs/m6.webp" alt="" loading="lazy"><span class="sr">Stop 6, Hammerfall</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 8" data-sub="Shrine of Rust"><img src="assets/camps/thumbs/m8.webp" alt="" loading="lazy"><span class="sr">Stop 8, Shrine of Rust</span></button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="camp camp-2" aria-label="Second campaign: The Poisoned Draw">
+      <div class="camp-hero">
+        <div class="camp-rail"><span class="camp-diamond" aria-hidden="true"><b>II</b></span><span class="camp-word">Second campaign</span></div>
+        <div class="camp-views">
+          <img class="camp-view is-on" src="assets/camps/act2.webp" alt="The campaign map" loading="lazy">
+          <img class="camp-view" data-src="assets/camps/big/d3.webp" alt="Stop 3, The Shanty Sermon">
+          <img class="camp-view" data-src="assets/camps/big/d6.webp" alt="Stop 6, Pumping Station">
+          <img class="camp-view" data-src="assets/camps/big/d9.webp" alt="Stop 9, Guns in the Crystal">
+          <img class="camp-view" data-src="assets/camps/big/d12.webp" alt="Stop 12, The Bloom">
+          <p class="camp-caption" aria-live="polite"><b>Map</b><span>The full route</span></p>
+        </div>
+        <div class="camp-body">
+          <img class="camp-title" src="assets/camps/act2_title.webp" alt="The Poisoned Draw" loading="lazy">
+          <p class="camp-side"><img src="assets/sides/brotherhood.webp" alt="">As the Brotherhood</p>
+          <p class="camp-blurb">The line is sold and the crews are cleared off it. Twelve stops across a poisoned salt flat, and every one costs the Concern.</p>
+          <p class="pips" aria-label="12 stops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>12 stops</b></p>
+          <div class="camp-thumbs" role="group" aria-label="Pictures from this campaign">
+            <button type="button" class="thumb is-on" aria-pressed="true" data-cap="Map" data-sub="The full route"><img src="assets/camps/thumbs/act2.webp" alt="" loading="lazy"><span class="sr">The campaign map</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 3" data-sub="The Shanty Sermon"><img src="assets/camps/thumbs/d3.webp" alt="" loading="lazy"><span class="sr">Stop 3, The Shanty Sermon</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 6" data-sub="Pumping Station"><img src="assets/camps/thumbs/d6.webp" alt="" loading="lazy"><span class="sr">Stop 6, Pumping Station</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 9" data-sub="Guns in the Crystal"><img src="assets/camps/thumbs/d9.webp" alt="" loading="lazy"><span class="sr">Stop 9, Guns in the Crystal</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 12" data-sub="The Bloom"><img src="assets/camps/thumbs/d12.webp" alt="" loading="lazy"><span class="sr">Stop 12, The Bloom</span></button>
+          </div>
+        </div>
+      </div>
+    </article>
+    <article class="camp camp-3" aria-label="Final campaign: The Kezfall">
+      <div class="camp-hero">
+        <div class="camp-rail"><span class="camp-diamond" aria-hidden="true"><b>III</b></span><span class="camp-word">Final campaign</span></div>
+        <div class="camp-views">
+          <img class="camp-view is-on" src="assets/camps/act3.webp" alt="The campaign map" loading="lazy">
+          <img class="camp-view" data-src="assets/camps/big/e3.webp" alt="Stop 3, The Carrier Line">
+          <img class="camp-view" data-src="assets/camps/big/e8.webp" alt="Stop 8, Drill Head Nine">
+          <img class="camp-view" data-src="assets/camps/big/e11.webp" alt="Stop 11, The Heart of the Kez">
+          <img class="camp-view" data-src="assets/camps/big/e15.webp" alt="Stop 15, Last Offer">
+          <p class="camp-caption" aria-live="polite"><b>Map</b><span>The full route</span></p>
+        </div>
+        <div class="camp-body">
+          <img class="camp-title" src="assets/camps/act3_title.webp" alt="The Kezfall" loading="lazy">
+          <p class="camp-side"><img src="assets/sides/coalition.webp" alt=""><img src="assets/sides/brotherhood.webp" alt="">Both armies, together</p>
+          <p class="camp-blurb">The Bloom is loose and the crater is coming apart. Two old enemies on one last shift, down into the Kezfall.</p>
+          <p class="pips" aria-label="15 stops"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><b>15 stops</b></p>
+          <div class="camp-thumbs" role="group" aria-label="Pictures from this campaign">
+            <button type="button" class="thumb is-on" aria-pressed="true" data-cap="Map" data-sub="The full route"><img src="assets/camps/thumbs/act3.webp" alt="" loading="lazy"><span class="sr">The campaign map</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 3" data-sub="The Carrier Line"><img src="assets/camps/thumbs/e3.webp" alt="" loading="lazy"><span class="sr">Stop 3, The Carrier Line</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 8" data-sub="Drill Head Nine"><img src="assets/camps/thumbs/e8.webp" alt="" loading="lazy"><span class="sr">Stop 8, Drill Head Nine</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 11" data-sub="The Heart of the Kez"><img src="assets/camps/thumbs/e11.webp" alt="" loading="lazy"><span class="sr">Stop 11, The Heart of the Kez</span></button>
+            <button type="button" class="thumb" aria-pressed="false" data-cap="Stop 15" data-sub="Last Offer"><img src="assets/camps/thumbs/e15.webp" alt="" loading="lazy"><span class="sr">Stop 15, Last Offer</span></button>
+          </div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="gallery" id="shots" aria-labelledby="shots-title">
+  <div class="wrap">
+    <h2 id="shots-title">Shots fired</h2>
+    <p class="hint">Straight from the game, on a tablet. Tap any shot to see it full size.</p>
+  </div>
+  <div class="wrap">
+    <div class="carousel">
+      <ul class="shots" tabindex="0" aria-label="Shots from the game">
+        <li data-i="0"><a class="shot" href="assets/shots/title.webp"><img src="assets/shots/thumbs/title.webp" alt="The title screen" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="1"><a class="shot" href="assets/shots/menu.webp"><img src="assets/shots/thumbs/menu.webp" alt="The main menu" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="2"><a class="shot" href="assets/shots/campaigns.webp"><img src="assets/shots/thumbs/campaigns.webp" alt="The three campaigns" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="3"><a class="shot" href="assets/shots/map.webp"><img src="assets/shots/thumbs/map.webp" alt="The campaign map of the Kesserite Pipeline" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="4"><a class="shot" href="assets/shots/map2.webp"><img src="assets/shots/thumbs/map2.webp" alt="The campaign map of the Poisoned Draw" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="5"><a class="shot" href="assets/shots/briefing.webp"><img src="assets/shots/thumbs/briefing.webp" alt="A mission briefing with Deadlight's report" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="6"><a class="shot" href="assets/shots/brief2.webp"><img src="assets/shots/thumbs/brief2.webp" alt="Crowe's briefing for The Shanty Sermon, the Coalition channel intercepted" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="7"><a class="shot" href="assets/shots/battle.webp"><img src="assets/shots/thumbs/battle.webp" alt="A battle at the Iron Works" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="8"><a class="shot" href="assets/shots/orders.webp"><img src="assets/shots/thumbs/orders.webp" alt="Orders on the hex board" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="9"><a class="shot" href="assets/shots/draw.webp"><img src="assets/shots/thumbs/draw.webp" alt="Brotherhood crews out on the Poisoned Draw" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="10"><a class="shot" href="assets/shots/kezfall.webp"><img src="assets/shots/thumbs/kezfall.webp" alt="A Kezfall battlefield" loading="lazy" width="960" height="540"></a></li>
+        <li data-i="11"><a class="shot" href="assets/shots/howto.webp"><img src="assets/shots/thumbs/howto.webp" alt="The how-to-play card, open over a Brotherhood battle" loading="lazy" width="960" height="540"></a></li>
+      </ul>
+    </div>
+    <div class="car-controls">
+      <button class="car-btn" type="button" data-dir="-1" aria-label="Previous shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <div class="car-track" aria-hidden="true"><div class="car-thumb"></div></div>
+      <button class="car-btn" type="button" data-dir="1" aria-label="More shots"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 id="faq-title">Questions</h2>
+    <div class="faq-grid">
+      <div class="faq-col">
+      <details>
+        <summary>Where can I play it?</summary>
+        <p>KEZLINE is in development for Android tablets and phones. This page will link to it the day it's out.</p>
+      </details>
+      <details>
+        <summary>Is it real-time?</summary>
+        <p>Not by default. Both sides give orders at once, then the round plays out together, so you always have time to think. A LIVE mode that runs on a clock, with pause and speed controls, is in testing for anyone who wants it faster.</p>
+      </details>
+      <details>
+        <summary>What's in it?</summary>
+        <p>Three campaigns covering the war from each side, plus skirmish battles where everything is unlocked from the start.</p>
+      </details>
+      <details>
+        <summary>I'm new to strategy games. Can I still play?</summary>
+        <p>Yes. The LEARN menu has a 12-step walkthrough that plays you through a real battle, plus a game guide and a field manual covering every unit.</p>
+      </details>
+      </div>
+      <div class="faq-col">
+      <details>
+        <summary>Is it like the 90s strategy classics?</summary>
+        <p>That's the idea. Bases, harvesters, tanks, briefings and a voice in your ear, with the pace turned down so you can enjoy every round.</p>
+      </details>
+      <details>
+        <summary>Can I stop in the middle of a battle?</summary>
+        <p>Any time. Battles save as you go, so you can close the game mid-fight and pick up on the same round later.</p>
+      </details>
+      <details>
+        <summary>Will it come to PC?</summary>
+        <p>It's built for touch first. A PC version may follow.</p>
+      </details>
+      <details>
+        <summary>Who made it?</summary>
+        <p>KEZLINE is designed and built by <a href="https://jackartisan.com">Jack Artisan</a>.</p>
+      </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="notify-band" id="notify" aria-labelledby="notify-title">
+  <div class="wrap narrow">
+    <div class="notify-card" id="notify-card">
+      <div class="uplink" aria-hidden="true">
+        <i class="wave"></i><i class="wave"></i><i class="wave"></i>
+        <img src="assets/uplink.webp" alt="" width="200" height="220" loading="lazy">
+      </div>
+      <div class="notify-body">
+        <h2 id="notify-title"><span class="get">Get</span> <span class="word">the word</span></h2>
+        <p>A single e-mail on release day, that's it!</p>
+        <div class="intercept" id="intercept" hidden>
+          <button class="intercept-play" type="button" aria-pressed="false" aria-describedby="intercept-line">
+            <span class="intercept-face"><img src="assets/voices/foreman.jpg" alt="" width="44" height="44" loading="lazy"><i class="intercept-mark" aria-hidden="true"></i></span>
+            <span class="intercept-tag"><b>Intercept</b><span>Brother Ezra</span></span>
+            <span class="intercept-meter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <span class="intercept-time">0:00</span>
+          </button>
+          <p class="intercept-line" id="intercept-line">"Want to hear it first, Topside? Scratch your name on the board. One message comes down the wire when the line opens. Only one. Brotherhood don't waste breath."</p>
+          <audio id="intercept-audio" preload="metadata" src="assets/vo/ezra_intercept.mp3"></audio>
+        </div>
+        <form class="notify-form" id="notify-form" action="https://formsubmit.co/FORM_ALIAS" method="POST">
+          <label class="sr" for="notify-email">Your email</label>
+          <div class="kzl-field" id="kzl-field">
+            <img class="kzl-gem" src="assets/units/kez_crystal.webp" alt="" width="46" height="40" loading="lazy">
+            <input id="notify-email" name="email" type="email" required autocomplete="email" spellcheck="false" placeholder="EMAIL ADDRESS">
+            <span class="kzl-glass" aria-hidden="true"></span>
+          </div>
+          <input type="hidden" name="_subject" value="KEZLINE: tell me when it's out">
+          <input type="hidden" name="_template" value="table">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="text" name="_honey" class="sr" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="kzl-go" type="submit"><img src="assets/units/kez_crystal.webp" alt="" width="34" height="30" loading="lazy"><span>Keep me posted</span><i class="spark s1"></i><i class="spark s2"></i><i class="spark s3"></i></button>
+        </form>
+        <p class="notify-status" id="notify-status" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-top">
+    <div class="foot-brand">
+      <img src="assets/wordmark.webp" alt="KEZLINE" class="foot-logo" loading="lazy" width="1200" height="593">
+      <p>A base-building war on a mining moon. Dig Kez, raise an army and fight for every side of the line, one round at a time.</p>
+    </div>
+    <nav class="foot-col" aria-label="The game">
+      <h3>The game</h3>
+      <a href="#trailer">Trailer</a>
+      <a href="#play">How to play</a>
+      <a href="#campaigns">Campaigns</a>
+      <a href="#shots">Shots</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="foot-col">
+      <h3>Launch</h3>
+      <p>In development for Android tablets and phones.</p>
+      <a class="foot-cta" href="#notify">Get the word &rarr;</a>
+    </div>
+    <div class="foot-col">
+      <h3>Made by</h3>
+      <p>Designed and built by</p>
+      <a href="https://jackartisan.com">Jack Artisan <span aria-hidden="true">&nearr;</span></a>
+    </div>
+  </div>
+  <div class="wrap foot-base">
+    <p>&copy; 2026 Jack Artisan. All rights reserved.</p>
+    <a href="#top" class="to-top">Back to top <span aria-hidden="true">&uarr;</span></a>
+  </div>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Shots, full size">
+  <figure tabindex="-1" autofocus>
+    <img id="viewer-img" src="" alt="">
+    <figcaption><b id="viewer-count"></b><span id="viewer-cap"></span></figcaption>
+  </figure>
+  <button class="v-btn v-prev" type="button" aria-label="Previous shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="v-btn v-next" type="button" aria-label="Next shot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <button class="v-close" type="button" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+</dialog>
+
+<script>
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* The KZL readout's stutter, from the game: every few seconds the glow tears sideways
+   and, now and then, a burst of static rolls through. */
+function stutter(el, big) {
+  el.classList.add('tear');
+  if (big) el.classList.add('glitch');
+  setTimeout(() => el.classList.remove('tear'), big ? 110 : 70);
+  setTimeout(() => el.classList.add('tear'), big ? 200 : 130);
+  setTimeout(() => el.classList.remove('tear', 'glitch'), big ? 420 : 210);
+}
+function scramble(el, text, ms = 380) {
+  if (calm) { el.textContent = text; return; }
+  const t0 = performance.now();
+  const tick = (now) => {
+    const k = Math.min(1, (now - t0) / ms);
+    const keep = Math.floor(text.length * k);
+    el.textContent = text.slice(0, keep) + text.slice(keep).replace(/[^\s]/g, () => '0123456789'[Math.floor(Math.random() * 10)]);
+    if (k < 1) requestAnimationFrame(tick); else el.textContent = text;
+  };
+  requestAnimationFrame(tick);
+}
+
+/* How a round goes: the steps take turns, and a reel of game screens rolls up beside
+   them: the step you're on lit at the top, the next one waiting below it. Each change
+   comes through a burst of the KZL readout's static. */
+{
+  const list = document.getElementById('round-steps');
+  const reel = document.querySelector('#round-screen .reel');
+  const track = reel.querySelector('.reel-track');
+  const steps = [...list.querySelectorAll('li')];
+  const originals = [...track.querySelectorAll('.screen')];
+  // the first two again at the end, so the reel can roll on forever without jumping
+  originals.slice(0, 2).forEach((sc) => { const c = sc.cloneNode(true); c.classList.remove('is-on'); c.dataset.clone = '1'; c.querySelectorAll('img').forEach((im) => im.alt = ''); track.appendChild(c); });
+  const slides = [...track.querySelectorAll('.screen')];
+  const GAP = 22;
+  const DWELL = 5200;
+  let at = 0, pos = 0, timer = null, seen = false, held = false;
+  list.style.setProperty('--dwell', DWELL + 'ms');
+  steps.forEach((li) => { li.tabIndex = 0; li.setAttribute('role', 'button'); });
+  const slideH = () => slides[0].offsetHeight;
+  const place = (animate) => {
+    track.style.transition = animate ? '' : 'none';
+    track.style.transform = 'translateY(' + (-pos * (slideH() + GAP)) + 'px)';
+    if (!animate) { void track.offsetWidth; track.style.transition = ''; }
+  };
+  const size = () => { reel.style.height = (slideH() * 2 + GAP) + 'px'; place(false); };
+  new ResizeObserver(size).observe(reel);
+  track.addEventListener('transitionend', (e) => {
+    if (e.target !== track || pos < originals.length) return;
+    pos -= originals.length;            // rolled onto the copies: slip back to the real ones unseen
+    slides.forEach((sc, k) => sc.classList.toggle('is-on', k === pos));
+    place(false);
+  });
+  const show = (i) => {
+    const next = (i + steps.length) % steps.length;
+    // from the last step back to the first, roll on through the copies at the end
+    const wraps = next === 0 && at === steps.length - 1;
+    pos = wraps ? originals.length : next;
+    at = next;
+    steps.forEach((li, k) => { li.classList.toggle('is-on', k === at); li.setAttribute('aria-pressed', k === at); });
+    slides.forEach((sc, k) => sc.classList.toggle('is-on', k === pos));
+    place(!calm);
+    const num = steps[at].querySelector('.kzl-num b');
+    scramble(num, num.dataset.text || (num.dataset.text = num.textContent));
+    if (!calm) {
+      const lit = slides[pos];
+      lit.classList.remove('glitch'); void lit.offsetWidth; lit.classList.add('glitch');
+      setTimeout(() => lit.classList.remove('glitch'), 440);
+    }
+    list.classList.remove('run'); void list.offsetWidth; if (seen && !held && !calm) list.classList.add('run');
+    schedule();
+  };
+  const schedule = () => {
+    clearTimeout(timer);
+    if (seen && !held && !calm) timer = setTimeout(() => show(at + 1), DWELL);
+  };
+  steps.forEach((li, k) => {
+    li.addEventListener('click', () => show(k));
+    li.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); show(k); } });
+  });
+  // tap the screen waiting below to move on to it
+  slides.forEach((sc) => sc.addEventListener('click', () => { if (!sc.classList.contains('is-on')) show(Number(sc.dataset.step)); }));
+  const hold = (on) => { held = on; list.classList.toggle('hold', on); if (on) clearTimeout(timer); else schedule(); };
+  [list, reel].forEach((el) => {
+    el.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') hold(true); });
+    el.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') hold(false); });
+  });
+  new IntersectionObserver(([e]) => {
+    seen = e.isIntersecting;
+    if (seen) { if (!list.classList.contains('run') && !held && !calm) list.classList.add('run'); schedule(); }
+    else clearTimeout(timer);
+  }, { threshold: 0.3 }).observe(reel);
+  const blip = () => {
+    if (!calm && seen) stutter(steps[at].querySelector('.kzl-num'), Math.random() < 0.35);
+    setTimeout(blip, 3000 + Math.random() * 4500);
+  };
+  setTimeout(blip, 2500);
+}
+
+/* Campaigns: the map and four stops, each shown big behind the text. The band you're
+   looking at plays through them on its own, like a slow trailer. */
+{
+  const DWELL = 6500;
+  const bands = [...document.querySelectorAll('.camp')].map((camp) => {
+    const views = [...camp.querySelectorAll('.camp-view')];
+    const thumbs = [...camp.querySelectorAll('.thumb')];
+    const cap = camp.querySelector('.camp-caption');
+    const band = { camp, at: 0, timer: null, ratio: 0, playing: false };
+    camp.style.setProperty('--dwell', DWELL + 'ms');
+    camp.style.setProperty('--drift', (DWELL + 2500) + 'ms');
+    const load = (im) => { if (im.dataset.src) { im.src = im.dataset.src; delete im.dataset.src; } };
+    band.preload = () => views.forEach(load);
+    const restartBar = () => { camp.classList.remove('auto'); void camp.offsetWidth; if (band.playing) camp.classList.add('auto'); };
+    band.show = (k) => {
+      load(views[k]);
+      const go = () => {
+        if (k !== band.at) {
+          const old = views[band.at];
+          old.classList.add('leaving');
+          setTimeout(() => old.classList.remove('leaving'), 1500);
+          camp.classList.remove('swap'); void camp.offsetWidth; if (!calm) camp.classList.add('swap');
+        }
+        band.at = k;
+        views.forEach((v, i) => v.classList.toggle('is-on', i === k));
+        thumbs.forEach((t, i) => { t.classList.toggle('is-on', i === k); t.setAttribute('aria-pressed', i === k); });
+        cap.innerHTML = '<b></b><span></span>';
+        cap.querySelector('b').textContent = thumbs[k].dataset.cap;
+        cap.querySelector('span').textContent = thumbs[k].dataset.sub;
+        cap.classList.remove('fresh'); void cap.offsetWidth; cap.classList.add('fresh');
+        restartBar();
+        band.schedule();
+      };
+      views[k].complete && views[k].naturalWidth ? go() : views[k].addEventListener('load', go, { once: true });
+    };
+    band.schedule = () => {
+      clearTimeout(band.timer);
+      if (band.playing) band.timer = setTimeout(() => band.show((band.at + 1) % views.length), DWELL);
+    };
+    band.play = (on) => {
+      if (calm || band.playing === on) return;
+      band.playing = on;
+      restartBar();
+      band.schedule();
+    };
+    thumbs.forEach((t, k) => {
+      t.addEventListener('click', () => band.show(k));
+      t.addEventListener('pointerenter', () => load(views[k]));
+      t.addEventListener('focus', () => load(views[k]));
+    });
+    return band;
+  });
+  // only the band most in view plays
+  const pickPlaying = () => {
+    let best = null;
+    bands.forEach((b) => { if (b.ratio >= 0.45 && (!best || b.ratio > best.ratio)) best = b; });
+    bands.forEach((b) => b.play(b === best));
+  };
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      const b = bands.find((x) => x.camp === e.target);
+      b.ratio = e.isIntersecting ? e.intersectionRatio : 0;
+    });
+    pickPlaying();
+  }, { threshold: [0, 0.25, 0.45, 0.6, 0.75, 0.9, 1] });
+  const near = new IntersectionObserver((entries) => {
+    entries.forEach((e) => { if (e.isIntersecting) { bands.find((x) => x.camp === e.target).preload(); near.unobserve(e.target); } });
+  }, { rootMargin: '400px 0px' });
+  bands.forEach((b) => { io.observe(b.camp); near.observe(b.camp); });
+}
+
+/* Shots: tap one to see it full size; arrows, keys and swipes step through. */
+{
+  const viewer = document.getElementById('viewer');
+  const strip = document.querySelector('.shots');
+  const links = [...strip.querySelectorAll('li[data-i] .shot')];  // the twelve, before the loop's copies are made
+  if (viewer && typeof viewer.showModal === 'function') {
+    const img = document.getElementById('viewer-img');
+    const cap = document.getElementById('viewer-cap');
+    const count = document.getElementById('viewer-count');
+    let at = 0;
+    const show = (i) => {
+      at = (i + links.length) % links.length;
+      const thumb = links[at].querySelector('img');
+      img.classList.remove('in');
+      img.src = links[at].href;
+      img.alt = thumb.alt;
+      cap.textContent = thumb.alt;
+      count.textContent = String(at + 1).padStart(2, '0') + ' / ' + String(links.length).padStart(2, '0');
+      img.decode().catch(() => {}).then(() => img.classList.add('in'));
+      [at + 1, at - 1].forEach((j) => { new Image().src = links[(j + links.length) % links.length].href; });
+    };
+    strip.addEventListener('click', (e) => {
+      const a = e.target.closest('.shot');
+      if (!a) return;
+      e.preventDefault();
+      show(Number(a.closest('li').dataset.i));
+      viewer.showModal();
+    });
+    viewer.querySelector('.v-prev').addEventListener('click', () => show(at - 1));
+    viewer.querySelector('.v-next').addEventListener('click', () => show(at + 1));
+    viewer.querySelector('.v-close').addEventListener('click', () => viewer.close());
+    viewer.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(at + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(at - 1); }
+    });
+    let sx = null, swiped = false;
+    viewer.addEventListener('pointerdown', (e) => { sx = e.clientX; swiped = false; });
+    viewer.addEventListener('pointerup', (e) => {
+      if (sx === null) return;
+      const dx = e.clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) { swiped = true; show(at + (dx < 0 ? 1 : -1)); }
+    });
+    viewer.addEventListener('click', (e) => { if (e.target === viewer && !swiped) viewer.close(); });
+  }
+}
+
+/* Faction cards: hover (or press and hold on a phone) and the card comes to life. It
+   tilts toward you with a glare that follows, its art pushes in under a scan of its colour
+   while sparks rise, the emblem flips like a medal and throws a ring, the motto comes in
+   like a transmission, and the units hop up one after another. */
+document.querySelectorAll('.side').forEach((card) => {
+  const motto = card.querySelector('.motto');
+  const said = motto.textContent;
+  let hold = null, off = null;
+  const engage = () => {
+    clearTimeout(off);
+    if (card.classList.contains('engaged')) return;
+    card.classList.add('engaged');
+    scramble(motto, said, 420);
+  };
+  const release = (delay = 0) => {
+    clearTimeout(hold);
+    off = setTimeout(() => {
+      card.classList.remove('engaged');
+      card.style.setProperty('--rx', '0deg'); card.style.setProperty('--ry', '0deg');
+    }, delay);
+  };
+  const aim = (e) => {
+    if (calm) return;
+    const r = card.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    card.style.setProperty('--ry', ((x - 0.5) * 12).toFixed(2) + 'deg');
+    card.style.setProperty('--rx', ((0.5 - y) * 9).toFixed(2) + 'deg');
+    card.style.setProperty('--gx', (x * 100).toFixed(1) + '%');
+    card.style.setProperty('--gy', (y * 100).toFixed(1) + '%');
+  };
+  card.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { aim(e); engage(); } });
+  card.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || card.classList.contains('engaged')) aim(e); });
+  card.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') release(); });
+  card.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { aim(e); hold = setTimeout(engage, 220); } });
+  ['pointerup', 'pointercancel'].forEach((t) => card.addEventListener(t, (e) => { if (e.pointerType !== 'mouse') release(1200); }));
+  card.addEventListener('contextmenu', (e) => { if (card.classList.contains('engaged')) e.preventDefault(); });
+});
+
+/* Shots: FogWright's carousel, made to loop. A copy of the whole set sits on each side of
+   the real one; when the strip settles in a copy, it slips back to the same picture in the
+   middle set, unseen, so it rolls on forever either way. A slim gold track shows where you are. */
+for (const car of document.querySelectorAll('.carousel')) {
+  const list = car.querySelector('ul');
+  const ctl = car.nextElementSibling;
+  const track = ctl.querySelector('.car-track');
+  const thumb = ctl.querySelector('.car-thumb');
+  const [prev, next] = ctl.querySelectorAll('.car-btn');
+  const originals = [...list.children];
+  const n = originals.length;
+  const copy = (li) => {
+    const c = li.cloneNode(true);
+    c.dataset.clone = '1';
+    c.setAttribute('aria-hidden', 'true');
+    c.querySelectorAll('a').forEach((a) => a.tabIndex = -1);
+    return c;
+  };
+  [...originals].reverse().forEach((li) => list.prepend(copy(li)));
+  originals.forEach((li) => list.append(copy(li)));
+  car.classList.add('more-left', 'more-right');
+  const step = () => { const li = list.querySelector('li'); return li ? li.getBoundingClientRect().width + parseFloat(getComputedStyle(list).columnGap || 0) : 300; };
+  const setW = () => step() * n;
+  const jump = (x) => {
+    list.style.scrollBehavior = 'auto'; list.style.scrollSnapType = 'none';
+    list.scrollLeft = x;
+    void list.offsetWidth;
+    list.style.scrollSnapType = ''; list.style.scrollBehavior = '';
+  };
+  const update = () => {
+    const w = setW(), tw = track.clientWidth;
+    const tW = Math.max(48, tw * Math.min(1, list.clientWidth / w));
+    const rel = (((list.scrollLeft - w) % w) + w) % w;
+    thumb.style.width = tW + 'px';
+    thumb.style.transform = 'translateX(' + (rel / w) * (tw - tW) + 'px)';
+  };
+  const recentre = () => {
+    const w = setW(), x = list.scrollLeft;
+    if (x < w * 0.5) jump(x + w);
+    else if (x >= w * 1.5) jump(x - w);
+  };
+  let idle = null;
+  list.addEventListener('scroll', () => { update(); clearTimeout(idle); idle = setTimeout(recentre, 160); }, { passive: true });
+  new ResizeObserver(() => { jump(setW() + ((((list.scrollLeft - setW()) % setW()) + setW()) % setW())); update(); }).observe(list);
+  for (const b of [prev, next]) b.addEventListener('click', () => { recentre(); list.scrollBy({ left: step() * Number(b.dataset.dir), behavior: 'smooth' }); });
+  list.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); recentre(); list.scrollBy({ left: step() * (e.key === 'ArrowRight' ? 1 : -1), behavior: 'smooth' }); }
+  });
+  // drag the thumb, or tap the track, to move through the middle set
+  let drag = null;
+  const toScroll = (clientX) => {
+    const r = track.getBoundingClientRect();
+    const tW = thumb.getBoundingClientRect().width;
+    const f = Math.min(1, Math.max(0, (clientX - r.left - (drag ? drag.off : tW / 2)) / (r.width - tW)));
+    list.scrollLeft = setW() + f * (setW() - step());
+  };
+  thumb.addEventListener('pointerdown', (e) => { e.preventDefault(); recentre(); drag = { off: e.clientX - thumb.getBoundingClientRect().left }; thumb.setPointerCapture(e.pointerId); list.style.scrollSnapType = 'none'; list.style.scrollBehavior = 'auto'; ctl.classList.add('dragging'); });
+  thumb.addEventListener('pointermove', (e) => { if (drag) toScroll(e.clientX); });
+  const end = () => { if (!drag) return; drag = null; list.style.scrollSnapType = ''; list.style.scrollBehavior = ''; ctl.classList.remove('dragging'); };
+  thumb.addEventListener('pointerup', end);
+  thumb.addEventListener('pointercancel', end);
+  track.addEventListener('pointerdown', (e) => {
+    if (e.target === thumb) return;
+    const r = track.getBoundingClientRect();
+    list.scrollTo({ left: setW() + (e.clientX - r.left) / r.width * (setW() - step()), behavior: 'smooth' });
+  });
+  jump(setW());
+  update();
+}
+
+/* Brother Ezra's intercept beside the sign-up. It shows once his recording loads; a tap
+   plays it, the meter follows his actual voice, his words light up as he says them, and
+   the uplink's rings turn Brotherhood red while he is on the air. */
+{
+  const box = document.getElementById('intercept');
+  const card = document.getElementById('notify-card');
+  const audio = box.querySelector('audio');
+  const btn = box.querySelector('.intercept-play');
+  const time = box.querySelector('.intercept-time');
+  const bars = [...box.querySelectorAll('.intercept-meter i')];
+  const line = box.querySelector('.intercept-line');
+  line.innerHTML = line.textContent.trim().split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+  const spans = [...line.querySelectorAll('.w')];
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const shown = () => { box.hidden = false; time.textContent = fmt(audio.duration || 0); };
+  audio.addEventListener('loadedmetadata', shown);
+  if (audio.readyState >= 1) shown();
+  let ctx = null, analyser = null, data = null, raf = 0;
+  const tick = () => {
+    if (analyser) {
+      analyser.getByteFrequencyData(data);
+      bars.forEach((b, i) => { b.style.height = `${5 + (data[2 + i * 3] / 255) * 21}px`; });
+    } else {
+      bars.forEach((b, i) => { b.style.height = `${6 + Math.abs(Math.sin(performance.now() / 120 + i * 1.3)) * 18}px`; });
+    }
+    const said = audio.currentTime / (audio.duration || 1);
+    spans.forEach((w, i) => w.classList.toggle('on', i < Math.ceil(said * spans.length * 1.06)));
+    time.textContent = fmt(Math.max(0, (audio.duration || 0) - audio.currentTime));
+    raf = requestAnimationFrame(tick);
+  };
+  const off = () => {
+    cancelAnimationFrame(raf);
+    bars.forEach(b => { b.style.height = ''; });
+    box.classList.remove('playing');
+    card.classList.remove('transmitting');
+    btn.setAttribute('aria-pressed', 'false');
+  };
+  btn.addEventListener('click', () => {
+    if (!audio.paused) { audio.pause(); return; }
+    if (!ctx && window.AudioContext) {
+      try {
+        ctx = new AudioContext();
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 64;
+        data = new Uint8Array(analyser.frequencyBinCount);
+        ctx.createMediaElementSource(audio).connect(analyser);
+        analyser.connect(ctx.destination);
+      } catch (e) { analyser = null; }
+    }
+    if (ctx && ctx.state === 'suspended') ctx.resume();
+    if (audio.ended) audio.currentTime = 0;
+    audio.play();
+  });
+  audio.addEventListener('play', () => {
+    box.classList.add('playing');
+    box.classList.remove('done');
+    card.classList.add('transmitting');
+    btn.setAttribute('aria-pressed', 'true');
+    tick();
+  });
+  audio.addEventListener('pause', off);
+  audio.addEventListener('ended', () => {
+    off();
+    box.classList.add('done');
+    spans.forEach(w => w.classList.add('on'));
+    time.textContent = fmt(audio.duration);
+  });
+}
+
+/* Radio voices: each face plays a line of theirs. One voice at a time (the sign-up's
+   intercept included); the strip under the faces names who is on the band and lights
+   their words as they say them; the pill's meter follows the actual voice. */
+{
+  const list = document.querySelector('.voice-list');
+  const now = document.getElementById('voice-now');
+  const whoEl = now.querySelector('.vn-who');
+  const lineEl = now.querySelector('.vn-line');
+  const audio = document.createElement('audio');
+  audio.preload = 'none';
+  audio.hidden = true;
+  document.body.appendChild(audio);
+  let btn = null, spans = [], raf = 0, ctx = null, analyser = null, data = null;
+  const fmt = s => `${Math.floor(s / 60)}:${String(Math.ceil(s % 60)).padStart(2, '0')}`;
+  const bars = () => btn ? [...btn.querySelectorAll('.vp-meter i')] : [];
+  const tick = () => {
+    const b = bars();
+    if (analyser) {
+      analyser.getByteFrequencyData(data);
+      b.forEach((bar, i) => { bar.style.height = `${4 + (data[2 + i * 4] / 255) * 14}px`; });
+    } else {
+      b.forEach((bar, i) => { bar.style.height = `${5 + Math.abs(Math.sin(performance.now() / 110 + i * 1.4)) * 12}px`; });
+    }
+    const said = audio.currentTime / (audio.duration || 1);
+    spans.forEach((w, i) => w.classList.toggle('on', i < Math.ceil(said * spans.length * 1.05)));
+    raf = requestAnimationFrame(tick);
+  };
+  const quiet = () => {
+    cancelAnimationFrame(raf);
+    if (btn) {
+      btn.closest('li').classList.remove('on-air');
+      bars().forEach(bar => { bar.style.height = ''; });
+    }
+    now.classList.remove('live');
+  };
+  list.querySelectorAll('.voice-play').forEach(b => {
+    b.addEventListener('click', () => {
+      if (btn === b && !audio.paused) { audio.pause(); return; }
+      if (!ctx && window.AudioContext) {
+        try {
+          ctx = new AudioContext();
+          analyser = ctx.createAnalyser();
+          analyser.fftSize = 64;
+          data = new Uint8Array(analyser.frequencyBinCount);
+          ctx.createMediaElementSource(audio).connect(analyser);
+          analyser.connect(ctx.destination);
+        } catch (e) { analyser = null; }
+      }
+      if (ctx && ctx.state === 'suspended') ctx.resume();
+      if (btn !== b) {
+        quiet();
+        btn = b;
+        audio.src = b.dataset.src;
+        whoEl.textContent = b.closest('li').querySelector('h3').textContent;
+        lineEl.innerHTML = `"${b.dataset.line}"`.split(/\s+/).map(w => `<span class="w">${w}</span>`).join(' ');
+        spans = [...lineEl.querySelectorAll('.w')];
+        now.dataset.tone = b.dataset.tone;
+      }
+      audio.currentTime = 0;
+      audio.play();
+    });
+  });
+  audio.addEventListener('play', () => {
+    btn.closest('li').classList.add('on-air');
+    now.classList.add('live', 'used');
+    tick();
+  });
+  audio.addEventListener('pause', quiet);
+  audio.addEventListener('ended', () => { quiet(); spans.forEach(w => w.classList.add('on')); });
+  // Only one voice on the air: starting any recording stops the others.
+  document.addEventListener('play', e => {
+    document.querySelectorAll('audio').forEach(a => { if (a !== e.target) a.pause(); });
+  }, true);
+}
+
+/* The menu follows you down the page: the link for the section under the reading line
+   (a third of the way down the screen) lights up; between linked sections, none does. */
+{
+  const links = new Map([...document.querySelectorAll('.nav nav a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const sections = [...document.querySelectorAll('main > section, main > header, body > header.hero, section')];
+  let lit = null, queued = false;
+  const spy = () => {
+    queued = false;
+    const line = innerHeight * 0.34;
+    let id = null;
+    for (const sec of sections) {
+      const r = sec.getBoundingClientRect();
+      if (r.top <= line && r.bottom > line) { id = sec.id; break; }
+    }
+    const next = links.get(id) || null;
+    if (next === lit) return;
+    if (lit) { lit.classList.remove('on'); lit.removeAttribute('aria-current'); }
+    if (next) { next.classList.add('on'); next.setAttribute('aria-current', 'location'); }
+    lit = next;
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(spy); } }, { passive: true });
+  addEventListener('resize', spy);
+  spy();
+}
+
+/* Get the word: the card lights up the first time it comes into view. */
+{
+  const card = document.getElementById('notify-card');
+  if (calm) card.classList.add('lit');
+  else new IntersectionObserver(([e], io) => { if (e.isIntersecting) { card.classList.add('lit'); io.disconnect(); } }, { threshold: 0.4 }).observe(card);
+}
+
+/* Get the word: the email field is a KZL readout. It flickers like the one in the game,
+   and a sign-up sends a few crystals flying into it. */
+{
+  const form = document.getElementById('notify-form');
+  const status = document.getElementById('notify-status');
+  const field = document.getElementById('kzl-field');
+  const input = document.getElementById('notify-email');
+  const gem = field.querySelector('.kzl-gem');
+  const idle = () => {
+    if (!calm) stutter(field, Math.random() < 0.3);
+    setTimeout(idle, 3200 + Math.random() * 4300);
+  };
+  setTimeout(idle, 3000);
+  input.addEventListener('input', () => { if (!calm && Math.random() < 0.25) stutter(field, false); });
+  const fly = (from) => {
+    if (calm) return Promise.resolve();
+    const a = from.getBoundingClientRect(), b = gem.getBoundingClientRect();
+    const sx = a.left + a.width / 2, sy = a.top + a.height / 2, ex = b.left + b.width / 2, ey = b.top + b.height / 2;
+    const runs = [];
+    for (let i = 0; i < 5; i++) {
+      const c = document.createElement('img');
+      c.src = gem.src; c.alt = ''; c.className = 'kzl-fly';
+      document.body.appendChild(c);
+      const mx = (sx + ex) / 2 + (Math.random() * 120 - 60), my = Math.min(sy, ey) - 90 - Math.random() * 70;
+      const frames = [];
+      for (let k = 0; k <= 12; k++) {
+        const t = k / 12, u = 1 - t;
+        const x = u * u * sx + 2 * u * t * mx + t * t * ex, y = u * u * sy + 2 * u * t * my + t * t * ey;
+        frames.push({ transform: `translate(${x - 15}px, ${y - 13}px) rotate(${t * 240}deg) scale(${1 - t * 0.35})`, opacity: k === 0 ? 0 : 1 });
+      }
+      const anim = c.animate(frames, { duration: 720, delay: i * 90, easing: 'ease-in', fill: 'both' });
+      runs.push(anim.finished.then(() => c.remove()));
+    }
+    return Promise.all(runs).then(() => {
+      field.classList.remove('pulse'); void field.offsetWidth; field.classList.add('pulse');
+    });
+  };
+  form.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    const btn = form.querySelector('button');
+    btn.disabled = true;
+    scramble(status, 'Sending…', 200);
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/FORM_ALIAS', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      if (!r.ok) throw new Error();
+      form.reset();
+      await fly(btn);
+      input.placeholder = "YOU'RE ON THE LIST";
+      scramble(status, "Signal received. We'll be in touch.", 520);
+    } catch (e) {
+      stutter(field, true);
+      scramble(status, "That didn't go through. Try again in a moment.", 420);
+    }
+    btn.disabled = false;
+  });
+}
+</script>
+</body>
+</html>
