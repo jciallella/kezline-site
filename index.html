@@ -27,9 +27,9 @@
 <link rel="preload" href="assets/fonts/oxanium-800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body id="top">
 
-<header class="nav" id="top">
+<header class="nav">
   <a class="nav-brand" href="#top" aria-label="KEZLINE home">
     <img src="assets/icon-192.png" alt="" width="40" height="40">
     <span>KEZLINE</span>
@@ -1036,6 +1036,14 @@ for (const car of document.querySelectorAll('.carousel')) {
     btn.disabled = false;
   });
 }
+</script>
+<script>
+// "Back to top" and the logo: the header is pinned, so scroll the page itself.
+document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener('click', (e) => {
+  e.preventDefault();
+  window.scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  history.replaceState(null, '', location.pathname);
+}));
 </script>
 </body>
 </html>
