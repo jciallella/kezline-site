@@ -513,26 +513,51 @@ function scramble(el, text, ms = 380) {
   const track = reel.querySelector('.reel-track');
   const steps = [...list.querySelectorAll('li')];
   const originals = [...track.querySelectorAll('.screen')];
-  // the first two again at the end, so the reel can roll on forever without jumping
-  originals.slice(0, 2).forEach((sc) => { const c = sc.cloneNode(true); c.classList.remove('is-on'); c.dataset.clone = '1'; c.querySelectorAll('img').forEach((im) => im.alt = ''); track.appendChild(c); });
+  // copies round the ends: the last one before the first (so something peeks in above
+  // step 01) and the first two after the last, so the reel can roll on forever
+  const copy = (sc) => { const c = sc.cloneNode(true); c.classList.remove('is-on'); c.dataset.clone = '1'; c.querySelectorAll('img').forEach((im) => im.alt = ''); return c; };
+  track.insertBefore(copy(originals[originals.length - 1]), originals[0]);
+  originals.slice(0, 2).forEach((sc) => track.appendChild(copy(sc)));
   const slides = [...track.querySelectorAll('.screen')];
+  const LEAD = 1;  // slides before the first real one
   const GAP = 22;
+  const wide = matchMedia('(min-width: 1001px)');
   const DWELL = 8700;  // 40% slower than the first cut (5200)
   let at = 0, pos = 0, timer = null, seen = false, held = false;
   list.style.setProperty('--dwell', DWELL + 'ms');
   steps.forEach((li) => { li.tabIndex = 0; li.setAttribute('role', 'button'); });
   const slideH = () => slides[0].offsetHeight;
+  // Side by side (wide screens), the lit screen sits level with the step it shows:
+  // its middle on the middle of that step's text. Stacked (phones), it sits at the top.
+  const stepMid = (k) => {
+    const li = steps[k].getBoundingClientRect();
+    return li.top + li.height / 2 - reel.getBoundingClientRect().top;
+  };
   const place = (animate) => {
+    const h = slideH() + GAP;
+    const real = (pos + LEAD) * h;  // top of the lit slide on the track
+    const y = wide.matches ? stepMid(at) - slideH() / 2 - real : -real;
     track.style.transition = animate ? '' : 'none';
-    track.style.transform = 'translateY(' + (-pos * (slideH() + GAP)) + 'px)';
+    track.style.transform = 'translateY(' + y + 'px)';
     if (!animate) { void track.offsetWidth; track.style.transition = ''; }
   };
-  const size = () => { reel.style.height = (slideH() * 2 + GAP) + 'px'; place(false); };
+  const size = () => {
+    if (wide.matches) {
+      // tall enough for the lowest step's screen, with its neighbour peeking below
+      const bottom = stepMid(steps.length - 1) + slideH() / 2 + slideH() * 0.32;
+      reel.style.height = Math.max(bottom, list.getBoundingClientRect().bottom - reel.getBoundingClientRect().top) + 'px';
+    } else {
+      reel.style.height = (slideH() * 2 + GAP) + 'px';
+    }
+    place(false);
+  };
   new ResizeObserver(size).observe(reel);
+  new ResizeObserver(size).observe(list);
+  wide.addEventListener('change', size);
   track.addEventListener('transitionend', (e) => {
     if (e.target !== track || pos < originals.length) return;
     pos -= originals.length;            // rolled onto the copies: slip back to the real ones unseen
-    slides.forEach((sc, k) => sc.classList.toggle('is-on', k === pos));
+    slides.forEach((sc, k) => sc.classList.toggle('is-on', k === pos + LEAD));
     place(false);
   });
   const show = (i) => {
@@ -542,12 +567,12 @@ function scramble(el, text, ms = 380) {
     pos = wraps ? originals.length : next;
     at = next;
     steps.forEach((li, k) => { li.classList.toggle('is-on', k === at); li.setAttribute('aria-pressed', k === at); });
-    slides.forEach((sc, k) => sc.classList.toggle('is-on', k === pos));
+    slides.forEach((sc, k) => sc.classList.toggle('is-on', k === pos + LEAD));
     place(!calm);
     const num = steps[at].querySelector('.kzl-num b');
     scramble(num, num.dataset.text || (num.dataset.text = num.textContent));
     if (!calm) {
-      const lit = slides[pos];
+      const lit = slides[pos + LEAD];
       lit.classList.remove('glitch'); void lit.offsetWidth; lit.classList.add('glitch');
       setTimeout(() => lit.classList.remove('glitch'), 440);
     }
