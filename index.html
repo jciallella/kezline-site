@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <!-- Google Analytics (GA4), with consent mode: off by default in Europe until a visitor agrees -->
 <script>
+
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
@@ -169,7 +170,7 @@
   <div class="wrap">
     <h2 id="sides-title">Three sides. One moon.</h2>
     <p class="lede">You'll fight for the Coalition, then the Brotherhood, then both at once. The Concern just sends the invoice.</p>
-    <p class="hint">Tap or hover over a unit to see what it does.</p>
+    <p class="hint">Tap or hover over a unit to see what it does. Arrow through each base.</p>
     <div class="side-grid">
       <article class="side side-coalition">
         <div class="side-art"><img src="assets/sides/coalition_art.webp" alt="Coalition armour rolling along the pipeline" loading="lazy"><span class="side-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -179,17 +180,33 @@
           <p class="motto">"Hold the line."</p>
           <p>The old colonial order. Tough armour, slow and expensive, and it never gives ground cheaply.</p>
         </div>
+        <p class="units-kicker">The army</p>
         <ul class="units">
           <li tabindex="0"><img src="assets/units/coalition_rifleman.webp" alt="" loading="lazy"><span>Trooper</span><p class="tip" role="tooltip">Infantry. Holds ground and takes cover.</p></li>
           <li tabindex="0"><img src="assets/units/coalition_rocket_squad.webp" alt="" loading="lazy"><span>Lancer Team</span><p class="tip" role="tooltip">Anti-vehicle rockets that arc over cover.</p></li>
           <li tabindex="0"><img src="assets/units/coalition_battle_tank.webp" alt="" loading="lazy"><span>Warden Tank</span><p class="tip" role="tooltip">Heavy armour. Needs a Motor Pool.</p></li>
           <li tabindex="0"><img src="assets/units/coalition_harvester.webp" alt="" loading="lazy"><span>Kez Crawler</span><p class="tip" role="tooltip">Mines Kez and hauls it home on its own.</p></li>
+          <li tabindex="0"><img src="assets/units/coalition_harrow_marines.webp" alt="" loading="lazy"><span>Harrow Marines</span><p class="tip" role="tooltip">Elite infantry in heavy plate.</p></li>
+          <li tabindex="0" class="air"><img src="assets/units/coalition_kestrel.webp" alt="" loading="lazy"><span>Kestrel Gunship</span><p class="tip" role="tooltip">Flies over everything. Rockets that wreck armour.</p></li>
         </ul>
-        <p class="units-kicker">Air wing</p>
-        <ul class="units units-air">
-          <li tabindex="0"><img src="assets/units/coalition_kestrel.webp" alt="" loading="lazy"><span>Kestrel Gunship</span><p class="tip" role="tooltip">Flies over everything. Rockets that wreck armour.</p></li>
-          <li tabindex="0"><img src="assets/units/coalition_flight_deck.webp" alt="" loading="lazy"><span>Flight Deck</span><p class="tip" role="tooltip">Launches Kestrels and rearms them.</p></li>
-        </ul>
+        <p class="units-kicker">The base</p>
+        <div class="base-slider" aria-roledescription="carousel" aria-label="Coalition buildings">
+          <p class="bs-count"><b>1</b> / 10</p>
+          <button class="bs-arrow bs-prev" type="button" aria-label="Previous building">&lsaquo;</button>
+          <ul class="bs-track">
+            <li class="bs-slide" data-i="0"><img src="assets/base/coalition_hq.webp" alt="" loading="lazy"><h4>Command Post</h4><p>Where the base begins. Lose it and the war is over.</p></li>
+            <li class="bs-slide" data-i="1"><img src="assets/base/coalition_kezline_generator.webp" alt="" loading="lazy"><h4>Kezline Generator</h4><p>Power for everything. Run short and the base slows.</p></li>
+            <li class="bs-slide" data-i="2"><img src="assets/base/coalition_refinery.webp" alt="" loading="lazy"><h4>Kez Smelter</h4><p>Turns raw Kez into credits.</p></li>
+            <li class="bs-slide" data-i="3"><img src="assets/base/coalition_war_factory.webp" alt="" loading="lazy"><h4>Motor Pool</h4><p>Rolls out tanks and Crawlers.</p></li>
+            <li class="bs-slide" data-i="4"><img src="assets/base/coalition_flight_deck.webp" alt="" loading="lazy"><h4>Flight Deck</h4><p>Launches and rearms the Kestrels.</p></li>
+            <li class="bs-slide" data-i="5"><img src="assets/base/coalition_gun_turret.webp" alt="" loading="lazy"><h4>Watch Gun</h4><p>A swivel gun guarding the line.</p></li>
+            <li class="bs-slide" data-i="6"><img src="assets/base/coalition_skyguard_battery.webp" alt="" loading="lazy"><h4>Skyguard Battery</h4><p>Anti-air rockets for anything overhead.</p></li>
+            <li class="bs-slide" data-i="7"><img src="assets/base/coalition_uplink.webp" alt="" loading="lazy"><h4>Uplink Tower</h4><p>Radar, the minimap and Marine clearance.</p></li>
+            <li class="bs-slide" data-i="8"><img src="assets/base/coalition_lance_spire.webp" alt="" loading="lazy"><h4>Lance Spire</h4><p>A laser tower that cuts armour clean through.</p></li>
+            <li class="bs-slide" data-i="9"><img src="assets/base/coalition_strike_array.webp" alt="" loading="lazy"><h4>Strike Array</h4><p>Calls an orbital strike down on demand.</p></li>
+          </ul>
+          <button class="bs-arrow bs-next" type="button" aria-label="Next building">&rsaquo;</button>
+        </div>
       </article>
       <article class="side side-brotherhood">
         <div class="side-art"><img src="assets/sides/brotherhood_art.webp" alt="Brotherhood miners raising their banner over a captured pump station" loading="lazy"><span class="side-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -199,17 +216,33 @@
           <p class="motto">"Dug it, keep it."</p>
           <p>The miners who dug the Kez out of this rock. Fast and cheap, with nothing left to lose.</p>
         </div>
+        <p class="units-kicker">The army</p>
         <ul class="units">
           <li tabindex="0"><img src="assets/units/brotherhood_militant.webp" alt="" loading="lazy"><span>Militant</span><p class="tip" role="tooltip">Infantry, cheap and quick to field.</p></li>
           <li tabindex="0"><img src="assets/units/brotherhood_rocket_cell.webp" alt="" loading="lazy"><span>Rocket Cell</span><p class="tip" role="tooltip">Anti-vehicle, built from scrap.</p></li>
           <li tabindex="0"><img src="assets/units/brotherhood_raider_buggy.webp" alt="" loading="lazy"><span>Scrap Runner</span><p class="tip" role="tooltip">A fast raider. Hits and is gone.</p></li>
           <li tabindex="0"><img src="assets/units/brotherhood_harvester.webp" alt="" loading="lazy"><span>Kez Mule</span><p class="tip" role="tooltip">The crews' harvester: patched, loud, still digging.</p></li>
+          <li tabindex="0"><img src="assets/units/brotherhood_scrap_reavers.webp" alt="" loading="lazy"><span>Scrap Reavers</span><p class="tip" role="tooltip">Elite raiders in welded scrap armour.</p></li>
+          <li tabindex="0" class="air"><img src="assets/units/brotherhood_rust_kite.webp" alt="" loading="lazy"><span>Rust Kite</span><p class="tip" role="tooltip">A scrap autogyro. Fast, cheap, murder on infantry.</p></li>
         </ul>
-        <p class="units-kicker">Air wing</p>
-        <ul class="units units-air">
-          <li tabindex="0"><img src="assets/units/brotherhood_rust_kite.webp" alt="" loading="lazy"><span>Rust Kite</span><p class="tip" role="tooltip">A scrap autogyro. Fast, cheap, murder on infantry.</p></li>
-          <li tabindex="0"><img src="assets/units/brotherhood_kite_roost.webp" alt="" loading="lazy"><span>Kite Roost</span><p class="tip" role="tooltip">Launches Rust Kites and rearms them.</p></li>
-        </ul>
+        <p class="units-kicker">The base</p>
+        <div class="base-slider" aria-roledescription="carousel" aria-label="Brotherhood buildings">
+          <p class="bs-count"><b>1</b> / 10</p>
+          <button class="bs-arrow bs-prev" type="button" aria-label="Previous building">&lsaquo;</button>
+          <ul class="bs-track">
+            <li class="bs-slide" data-i="0"><img src="assets/base/brotherhood_hq.webp" alt="" loading="lazy"><h4>Shrine HQ</h4><p>The crews' heart. If it falls, so do they.</p></li>
+            <li class="bs-slide" data-i="1"><img src="assets/base/brotherhood_scrap_dynamo.webp" alt="" loading="lazy"><h4>Scrap Dynamo</h4><p>Rattling power from salvaged parts.</p></li>
+            <li class="bs-slide" data-i="2"><img src="assets/base/brotherhood_kez_still.webp" alt="" loading="lazy"><h4>Kez Still</h4><p>Cooks raw Kez into credits.</p></li>
+            <li class="bs-slide" data-i="3"><img src="assets/base/brotherhood_chop_shop.webp" alt="" loading="lazy"><h4>Chop Shop</h4><p>Welds Runners and Mules together.</p></li>
+            <li class="bs-slide" data-i="4"><img src="assets/base/brotherhood_kite_roost.webp" alt="" loading="lazy"><h4>Kite Roost</h4><p>Where the Rust Kites patch up and relaunch.</p></li>
+            <li class="bs-slide" data-i="5"><img src="assets/base/brotherhood_gun_nest.webp" alt="" loading="lazy"><h4>Gun Nest</h4><p>A scrap emplacement that spits lead.</p></li>
+            <li class="bs-slide" data-i="6"><img src="assets/base/brotherhood_flak_nest.webp" alt="" loading="lazy"><h4>Flak Nest</h4><p>Throws flak at anything with wings.</p></li>
+            <li class="bs-slide" data-i="7"><img src="assets/base/brotherhood_signal_mast.webp" alt="" loading="lazy"><h4>Signal Mast</h4><p>Stolen radar, and the Reavers' call-up.</p></li>
+            <li class="bs-slide" data-i="8"><img src="assets/base/brotherhood_kez_torch.webp" alt="" loading="lazy"><h4>Kez Torch</h4><p>A crystal-fed beam that melts armour.</p></li>
+            <li class="bs-slide" data-i="9"><img src="assets/base/brotherhood_sky_tap.webp" alt="" loading="lazy"><h4>Sky Tap</h4><p>Hijacks an old satellite to strike from orbit.</p></li>
+          </ul>
+          <button class="bs-arrow bs-next" type="button" aria-label="Next building">&rsaquo;</button>
+        </div>
       </article>
       <article class="side side-concern">
         <div class="side-art"><img src="assets/sides/concern_art.webp" alt="Concern hover tanks gliding over a chemical lake" loading="lazy"><span class="side-sparks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
@@ -219,17 +252,33 @@
           <p class="motto">"Everything has a price."</p>
           <p>A corporate remnant with deep pockets. To them Kez is only stock, and the army is for hire.</p>
         </div>
+        <p class="units-kicker">The army</p>
         <ul class="units">
           <li tabindex="0"><img src="assets/units/concern_contractor.webp" alt="" loading="lazy"><span>Contractor</span><p class="tip" role="tooltip">Contract infantry, paid by the hour.</p></li>
           <li tabindex="0"><img src="assets/units/concern_rocket_team.webp" alt="" loading="lazy"><span>Rocket Team</span><p class="tip" role="tooltip">Anti-vehicle, corporate issue.</p></li>
           <li tabindex="0"><img src="assets/units/concern_hover_tank.webp" alt="" loading="lazy"><span>Glide Tank</span><p class="tip" role="tooltip">Heavy armour that floats over the flats.</p></li>
           <li tabindex="0"><img src="assets/units/concern_harvester.webp" alt="" loading="lazy"><span>Kez Skimmer</span><p class="tip" role="tooltip">Strips a field clean, quietly and fast.</p></li>
+          <li tabindex="0"><img src="assets/units/concern_asset_guard.webp" alt="" loading="lazy"><span>Asset Guard</span><p class="tip" role="tooltip">Elite security. Armoured, and billed accordingly.</p></li>
+          <li tabindex="0" class="air"><img src="assets/units/concern_auditor.webp" alt="" loading="lazy"><span>Auditor Drone</span><p class="tip" role="tooltip">Sees eight hexes over everything. Bills you for each one.</p></li>
         </ul>
-        <p class="units-kicker">Air wing</p>
-        <ul class="units units-air">
-          <li tabindex="0"><img src="assets/units/concern_auditor.webp" alt="" loading="lazy"><span>Auditor Drone</span><p class="tip" role="tooltip">Sees eight hexes over everything. Bills you for each one.</p></li>
-          <li tabindex="0"><img src="assets/units/concern_drone_dock.webp" alt="" loading="lazy"><span>Drone Dock</span><p class="tip" role="tooltip">Launches Auditors and rearms them.</p></li>
-        </ul>
+        <p class="units-kicker">The base</p>
+        <div class="base-slider" aria-roledescription="carousel" aria-label="Concern buildings">
+          <p class="bs-count"><b>1</b> / 10</p>
+          <button class="bs-arrow bs-prev" type="button" aria-label="Previous building">&lsaquo;</button>
+          <ul class="bs-track">
+            <li class="bs-slide" data-i="0"><img src="assets/base/concern_hq.webp" alt="" loading="lazy"><h4>Concern Tower</h4><p>Head office. Everything answers to it.</p></li>
+            <li class="bs-slide" data-i="1"><img src="assets/base/concern_fusion_annex.webp" alt="" loading="lazy"><h4>Fusion Annex</h4><p>Clean, quiet, very expensive power.</p></li>
+            <li class="bs-slide" data-i="2"><img src="assets/base/concern_refinery.webp" alt="" loading="lazy"><h4>Processing Plant</h4><p>Kez in, profit out.</p></li>
+            <li class="bs-slide" data-i="3"><img src="assets/base/concern_assembly_hangar.webp" alt="" loading="lazy"><h4>Assembly Hangar</h4><p>Builds Glide Tanks and Skimmers to order.</p></li>
+            <li class="bs-slide" data-i="4"><img src="assets/base/concern_drone_dock.webp" alt="" loading="lazy"><h4>Drone Dock</h4><p>Services and rearms the Auditors.</p></li>
+            <li class="bs-slide" data-i="5"><img src="assets/base/concern_sentry.webp" alt="" loading="lazy"><h4>Sentry Turret</h4><p>Automated perimeter defence.</p></li>
+            <li class="bs-slide" data-i="6"><img src="assets/base/concern_airspace_monitor.webp" alt="" loading="lazy"><h4>Airspace Monitor</h4><p>Bills anything that flies, in missiles.</p></li>
+            <li class="bs-slide" data-i="7"><img src="assets/base/concern_uplink.webp" alt="" loading="lazy"><h4>Uplink</h4><p>Radar, the minimap, Asset Guard contracts.</p></li>
+            <li class="bs-slide" data-i="8"><img src="assets/base/concern_arbiter_lens.webp" alt="" loading="lazy"><h4>Arbiter Lens</h4><p>A focused beam that settles every dispute.</p></li>
+            <li class="bs-slide" data-i="9"><img src="assets/base/concern_orbital_office.webp" alt="" loading="lazy"><h4>Orbital Office</h4><p>Orbital strikes, invoiced on impact.</p></li>
+          </ul>
+          <button class="bs-arrow bs-next" type="button" aria-label="Next building">&rsaquo;</button>
+        </div>
       </article>
     </div>
   </div>
@@ -1111,6 +1160,24 @@ document.querySelectorAll('a[href="#top"]').forEach((a) => a.addEventListener('c
     box.hidden = true;
   }));
 }
+</script>
+<script>
+/* base sliders: arrow (or swipe) through each side's buildings */
+document.querySelectorAll('.base-slider').forEach(function (box) {
+  var slides = box.querySelectorAll('.bs-slide'), n = slides.length, at = 0, count = box.querySelector('.bs-count b');
+  function show(i) {
+    at = (i + n) % n;
+    slides.forEach(function (s, k) { s.classList.toggle('bs-in', k === at); s.setAttribute('aria-hidden', k === at ? 'false' : 'true'); });
+    count.textContent = at + 1;
+  }
+  box.querySelector('.bs-prev').addEventListener('click', function () { show(at - 1); });
+  box.querySelector('.bs-next').addEventListener('click', function () { show(at + 1); });
+  var x0 = null;
+  box.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  box.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 30) show(at + (dx < 0 ? 1 : -1)); x0 = null; });
+  box.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') show(at - 1); if (e.key === 'ArrowRight') show(at + 1); });
+  show(0);
+});
 </script>
 </body>
 </html>

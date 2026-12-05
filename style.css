@@ -382,7 +382,7 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 .side-body p:last-child { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 auto; max-width: none; text-wrap: balance; }
 .units {
   list-style: none; margin: 22px 18px 20px; padding: 18px 6px 12px;
-  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 6px;
   border-radius: 16px;
   background: radial-gradient(ellipse 80% 70% at 50% 85%, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%), rgba(255, 255, 255, 0.025);
   border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
@@ -390,8 +390,8 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 /* the air wing: aircraft and pad, a second, smaller row under the ground units */
 .units-kicker { margin: -6px 24px 0; font: 800 11px var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 75%, #fff); opacity: 0.85; }
 .units.units-air { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; padding-top: 14px; }
-.units-air li:first-child img { animation: hover-air 3.4s ease-in-out infinite; }
-.side.engaged .units-air li:first-child img { animation: roll-call 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.36s both, hover-air 3.4s ease-in-out 0.95s infinite; }
+.units li.air img, .units-air li:first-child img { animation: hover-air 3.4s ease-in-out infinite; }
+.side.engaged .units li.air img, .side.engaged .units-air li:first-child img { animation: roll-call 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.36s both, hover-air 3.4s ease-in-out 0.95s infinite; }
 .side.engaged .units-air li:nth-child(2) img { animation-delay: 0.45s; }
 @keyframes hover-air { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .units li { position: relative; text-align: center; cursor: default; outline-offset: 6px; }
@@ -403,6 +403,8 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 .side.engaged .units li:nth-child(2) img { animation-delay: 0.09s; }
 .side.engaged .units li:nth-child(3) img { animation-delay: 0.18s; }
 .side.engaged .units li:nth-child(4) img { animation-delay: 0.27s; }
+.side.engaged .units li:nth-child(5) img { animation-delay: 0.36s; }
+.side.engaged .units li:nth-child(6) img { animation-delay: 0.45s; }
 @keyframes roll-call { 0% { transform: translateY(0); } 45% { transform: translateY(-14px) scale(1.1); } 100% { transform: translateY(0); } }
 .side.engaged .units { background: radial-gradient(ellipse 80% 70% at 50% 85%, color-mix(in srgb, var(--c) 34%, transparent), transparent 70%), rgba(255, 255, 255, 0.04); }
 .tip {
@@ -416,6 +418,34 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 }
 .tip::after { content: ""; position: absolute; left: 50%; top: 100%; width: 12px; height: 12px; background: inherit; border-right: inherit; border-bottom: inherit; transform: translate(-50%, -6px) rotate(45deg); }
 .units li:hover .tip, .units li:focus .tip { opacity: 1; transform: translate(-50%, 0); }
+
+/* the base: one building at a time, arrows either side */
+.base-slider {
+  position: relative; margin: 10px 18px 22px; padding: 12px 44px 18px;
+  border-radius: 16px; background: rgba(255, 255, 255, 0.025);
+  border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
+  text-align: center;
+}
+.bs-count { margin: 0 0 2px; font-size: 11px; color: rgba(255, 255, 255, 0.45); letter-spacing: 0.12em; }
+.bs-count b { font-weight: inherit; color: rgba(255, 255, 255, 0.8); }
+.bs-track { list-style: none; margin: 0; padding: 0; display: grid; }
+.bs-slide { grid-area: 1 / 1; opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 0.3s ease, transform 0.3s ease, visibility 0s 0.3s; }
+.bs-slide.bs-in { opacity: 1; visibility: visible; transform: none; transition: opacity 0.3s ease, transform 0.3s ease; }
+.bs-slide img { display: block; width: 100%; height: 118px; object-fit: contain; object-position: 50% 100%; margin: 4px auto 10px; filter: drop-shadow(0 10px 10px rgba(0, 0, 0, 0.6)); }
+.bs-slide h4 { margin: 0 0 4px; font-size: 15px; font-weight: 600; color: #fff; letter-spacing: 0.01em; }
+.bs-slide p { margin: 0 auto; max-width: 260px; font-size: 14px; line-height: 1.45; color: var(--cream); opacity: 0.8; }
+.bs-arrow {
+  position: absolute; top: 55%; transform: translateY(-50%);
+  width: 32px; height: 32px; border-radius: 50%; padding: 0;
+  border: 1px solid color-mix(in srgb, var(--c) 45%, transparent); background: rgba(0, 0, 0, 0.35);
+  color: #fff; font-size: 22px; line-height: 28px; cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.bs-prev { left: 8px; }
+.bs-next { right: 8px; }
+.bs-arrow:hover, .bs-arrow:focus-visible { background: color-mix(in srgb, var(--c) 28%, rgba(0, 0, 0, 0.4)); border-color: var(--c); transform: translateY(-50%) scale(1.08); }
+.side-body + .units-kicker { margin-top: 18px; }
+.side.engaged .base-slider { background: rgba(255, 255, 255, 0.04); }
 
 /* ---------- voices ---------- */
 .voices { background: var(--plate); }
@@ -870,7 +900,7 @@ details p { color: var(--muted); padding-bottom: 14px; max-width: 64ch; }
   .kzl-num b, .kzl-num::after, .kzl-glass::before, .kzl-glass::after, .crt::before, .crt::after, .kzl-field input, .kzl-gem, .kzl-go, .kzl-go::after, .spark, .wave, .notify-card::before { animation: none !important; }
   .screen.is-on > img { transform: none; }
   .side.engaged { transform: translateY(-6px); }
-  .side.engaged .side-emblem, .side.engaged .side-ring, .side.engaged .side-art::before, .side.engaged .side-sparks i, .side.engaged .units li img, .units-air li img { animation: none !important; }
+  .side.engaged .side-emblem, .side.engaged .side-ring, .side.engaged .side-art::before, .side.engaged .side-sparks i, .side.engaged .units li img, .units-air li img, .units li.air img { animation: none !important; }
   .reel-track { transition: none; }
   .camp-view.is-on, .camp-view.leaving, .camp-hero::after, .camp.swap .camp-views::after { animation: none !important; }
   .flash { opacity: 0; }
