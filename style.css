@@ -314,12 +314,11 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 30px 70px rgba(0, 0, 0, 0.55), 0 0 60px color-mix(in srgb, var(--c) 16%, transparent);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-/* engaged (hover, or press and hold): it tilts toward you and lights up */
+/* engaged (hover, or press and hold): it lights up in place, no tilt */
 .side { --rx: 0deg; --ry: 0deg; --gx: 50%; --gy: 30%; -webkit-touch-callout: none; transition: transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.35s ease; }
 .side img { -webkit-user-select: none; user-select: none; -webkit-user-drag: none; }
 .side.engaged {
-  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry)) translateY(-10px) scale(1.025);
-  transition: transform 0.12s linear, box-shadow 0.35s ease;
+  transition: box-shadow 0.35s ease;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.6), 0 50px 90px rgba(0, 0, 0, 0.65), 0 0 120px color-mix(in srgb, var(--c) 42%, transparent);
   z-index: 3;
 }
@@ -391,20 +390,27 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 .units-kicker { margin: -6px 24px 0; font: 800 11px var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: color-mix(in srgb, var(--c) 75%, #fff); opacity: 0.85; }
 .units.units-air { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; padding-top: 14px; }
 .units li.air img, .units-air li:first-child img { animation: hover-air 3.4s ease-in-out infinite; }
-.side.engaged .units li.air img, .side.engaged .units-air li:first-child img { animation: roll-call 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) 0.36s both, hover-air 3.4s ease-in-out 0.95s infinite; }
-.side.engaged .units-air li:nth-child(2) img { animation-delay: 0.45s; }
 @keyframes hover-air { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 .units li { position: relative; text-align: center; cursor: default; outline-offset: 6px; }
 .units img { width: 100%; height: 72px; object-fit: contain; object-position: 50% 100%; margin: 0 auto 8px; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.6)); transition: transform 0.2s ease; }
 .units span { display: block; font-size: 13px; color: #fff; white-space: nowrap; letter-spacing: 0.01em; }
-.units li:hover img, .units li:focus img { transform: translateY(-5px) scale(1.08); }
+.units li img { transform-origin: 50% 100%; }
+/* mouse over (or tap) a unit and it comes alive, each in its own way */
+.units li[data-move="foot"]:is(:hover, :focus) img { animation: u-march 0.5s ease-in-out infinite; }
+.units li[data-move="tread"]:is(:hover, :focus) img { animation: u-rumble 0.11s steps(2) infinite, u-roll 1.6s ease-in-out infinite; }
+.units li[data-move="buggy"]:is(:hover, :focus) img { animation: u-bounce 0.32s ease-in-out infinite; }
+.units li[data-move="dig"]:is(:hover, :focus) img { animation: u-dig 0.9s ease-in-out infinite, u-rumble 0.13s steps(2) infinite; }
+.units li[data-move="float"]:is(:hover, :focus) img { animation: u-float 1.4s ease-in-out infinite; }
+.units li[data-move="air"]:is(:hover, :focus) img { animation: u-bank 2.2s ease-in-out infinite; }
+.units li:is(:hover, :focus) img { filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.6)) drop-shadow(0 0 14px color-mix(in srgb, var(--c) 45%, transparent)); }
+@keyframes u-march { 0%, 100% { transform: translateY(0) rotate(0); } 25% { transform: translateY(-4px) rotate(-2deg); } 50% { transform: translateY(0) rotate(0); } 75% { transform: translateY(-4px) rotate(2deg); } }
+@keyframes u-rumble { 0% { translate: 0 0; } 100% { translate: 0.6px -0.8px; } }
+@keyframes u-roll { 0%, 100% { transform: translateX(-3px) rotate(0); } 50% { transform: translateX(3px) rotate(-1deg); } }
+@keyframes u-bounce { 0%, 100% { transform: translateY(0) rotate(0); } 30% { transform: translateY(-5px) rotate(-3deg); } 60% { transform: translateY(-1px) rotate(1.5deg); } }
+@keyframes u-dig { 0%, 100% { transform: rotate(0) translateX(0); } 40% { transform: rotate(3deg) translateX(2px); } 70% { transform: rotate(-1deg) translateX(-1px); } }
+@keyframes u-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes u-bank { 0%, 100% { transform: translate(0, -2px) rotate(0); } 25% { transform: translate(5px, -8px) rotate(-6deg); } 50% { transform: translate(0, -4px) rotate(0); } 75% { transform: translate(-5px, -8px) rotate(5deg); } }
 /* roll call: the units hop up one after another */
-.side.engaged .units li img { animation: roll-call 0.55s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
-.side.engaged .units li:nth-child(2) img { animation-delay: 0.09s; }
-.side.engaged .units li:nth-child(3) img { animation-delay: 0.18s; }
-.side.engaged .units li:nth-child(4) img { animation-delay: 0.27s; }
-.side.engaged .units li:nth-child(5) img { animation-delay: 0.36s; }
-.side.engaged .units li:nth-child(6) img { animation-delay: 0.45s; }
 @keyframes roll-call { 0% { transform: translateY(0); } 45% { transform: translateY(-14px) scale(1.1); } 100% { transform: translateY(0); } }
 .side.engaged .units { background: radial-gradient(ellipse 80% 70% at 50% 85%, color-mix(in srgb, var(--c) 34%, transparent), transparent 70%), rgba(255, 255, 255, 0.04); }
 .tip {
@@ -899,8 +905,7 @@ details p { color: var(--muted); padding-bottom: 14px; max-width: 64ch; }
   .hero-video, .wordmark, .tagline, .hero-sub, .hero-actions, .scroll-cue, .flash, .kez-glow, .scroll-cue span { animation: none; }
   .kzl-num b, .kzl-num::after, .kzl-glass::before, .kzl-glass::after, .crt::before, .crt::after, .kzl-field input, .kzl-gem, .kzl-go, .kzl-go::after, .spark, .wave, .notify-card::before { animation: none !important; }
   .screen.is-on > img { transform: none; }
-  .side.engaged { transform: translateY(-6px); }
-  .side.engaged .side-emblem, .side.engaged .side-ring, .side.engaged .side-art::before, .side.engaged .side-sparks i, .side.engaged .units li img, .units-air li img, .units li.air img { animation: none !important; }
+  .side.engaged .side-emblem, .side.engaged .side-ring, .side.engaged .side-art::before, .side.engaged .side-sparks i, .units li img, .units-air li img, .units li.air img { animation: none !important; }
   .reel-track { transition: none; }
   .camp-view.is-on, .camp-view.leaving, .camp-hero::after, .camp.swap .camp-views::after { animation: none !important; }
   .flash { opacity: 0; }
