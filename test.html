@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- Google Analytics (GA4), with consent mode: off by default in Europe until a visitor agrees -->
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('consent', 'default', {ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: 'granted'});
+  gtag('consent', 'default', {analytics_storage: 'denied', region: ["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]});
+  try { const c = localStorage.getItem('kz-consent'); if (c) gtag('consent', 'update', {analytics_storage: c === 'yes' ? 'granted' : 'denied'}); } catch (e) {}
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NE6ZZ3H349"></script>
+<script>
+  gtag('js', new Date());
+  gtag('config', 'G-NE6ZZ3H349');
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Join the KEZLINE alpha test</title>
+<meta name="description" content="Sign up to play the KEZLINE alpha on Android and tell us what works. Free, limited spots.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0b0c0a">
+<link rel="canonical" href="https://kezline.com/test">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="/style.css">
+<style>
+  .policy { max-width: 760px; margin: 0 auto; padding: 72px 28px 96px; }
+  .policy .mark { display: block; width: min(300px, 64vw); height: auto; margin-bottom: 36px; }
+  .policy h1 { font-family: var(--display); font-size: clamp(2rem, 5vw, 2.8rem); color: var(--gold); letter-spacing: 0.02em; margin: 0 0 10px; }
+  .policy .lead { color: var(--muted); font-size: 1.08rem; line-height: 1.6; margin: 0 0 36px; }
+  .fb { display: grid; gap: 22px; }
+  .fb label { display: block; font-family: var(--display); font-size: 0.82rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--kez); margin-bottom: 8px; }
+  .fb .opt { color: var(--muted); letter-spacing: 0.04em; text-transform: none; font-family: var(--ui); }
+  .fb input[type=text], .fb input[type=email], .fb select, .fb textarea {
+    width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--plate);
+    color: var(--cream); font: 600 1rem var(--ui); outline: none; transition: border-color 0.2s; }
+  .fb input:focus, .fb select:focus, .fb textarea:focus { border-color: var(--kez); }
+  .fb textarea { min-height: 170px; resize: vertical; line-height: 1.5; }
+  .fb .row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .fb .kinds { display: flex; flex-wrap: wrap; gap: 10px; }
+  .fb .kinds input { position: absolute; opacity: 0; pointer-events: none; }
+  .fb .kinds label { margin: 0; cursor: pointer; padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line); color: var(--cream); font-family: var(--ui); font-weight: 700; font-size: 0.95rem; letter-spacing: 0.04em; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+  .fb .kinds input:checked + label { background: var(--kez); border-color: var(--kez); color: #0b0c0a; }
+  .fb .kinds input:focus-visible + label { outline: 2px solid var(--gold); outline-offset: 2px; }
+  .fb .send { justify-self: start; border: 0; cursor: pointer; }
+  .fb-done { display: none; padding: 26px 28px; border-radius: 12px; border: 1px solid var(--kez); background: rgba(154, 245, 54, 0.07); }
+  .fb-done h2 { font-family: var(--display); color: var(--kez); margin: 0 0 8px; font-size: 1.4rem; }
+  .fb-done p { margin: 0; color: var(--cream); }
+  .fb-err { color: #ff8a70; margin: 0; display: none; }
+  .fb .consent { display: flex; gap: 12px; align-items: flex-start; }
+  .fb .consent input { width: 20px; height: 20px; margin-top: 3px; accent-color: #9af536; flex: none; }
+  .fb .consent label { margin: 0; font-family: var(--ui); font-size: 0.95rem; letter-spacing: 0; text-transform: none; color: var(--cream); }
+  .fb .consent a { color: var(--gold); }
+  .back { display: inline-block; margin-top: 48px; color: var(--gold); }
+  @media (max-width: 600px) { .fb .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body id="top">
+<main class="policy">
+  <a href="/"><img class="mark" src="/assets/wordmark.webp" alt="KEZLINE" width="1200" height="593"></a>
+  <h1>Join the alpha test</h1>
+  <p class="lead">KEZLINE is a base-building strategy war for Android, played in real time or turn by turn. It is free and still in development. Sign up with the email of the Google account you use on Google Play and we'll add you to the test, then send you the link. Spots are limited.</p>
+
+  <form class="fb" id="fb" action="https://formsubmit.co/hello@kezline.com" method="POST">
+    <div>
+      <label for="t-email">Google Play email <span class="opt">(the Google account on your Android device)</span></label>
+      <input id="t-email" name="google_play_email" type="email" required autocomplete="email" spellcheck="false" placeholder="you@gmail.com">
+    </div>
+    <div class="row">
+      <div>
+        <label for="t-country">Country</label>
+        <select id="t-country" name="country" required>
+          <option value="">Choose&hellip;</option>
+          <option>United States</option>
+          <option>Canada</option>
+          <option>Mexico</option>
+          <option>United Kingdom</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div>
+        <label for="t-device">Android device <span class="opt">(optional)</span></label>
+        <input id="t-device" name="device" type="text" placeholder="e.g. Galaxy Tab S9, Pixel 8" autocomplete="off">
+      </div>
+    </div>
+    <div>
+      <label for="t-name">Name <span class="opt">(optional)</span></label>
+      <input id="t-name" name="name" type="text" autocomplete="name">
+    </div>
+    <div class="consent">
+      <input id="t-ok" name="consent" type="checkbox" value="yes" required>
+      <label for="t-ok">I agree to be emailed the test link and updates about this test. <a href="/privacy#testers">What happens to my email</a></label>
+    </div>
+    <input type="hidden" name="_subject" value="KEZLINE alpha tester signup">
+    <input type="hidden" name="_template" value="table">
+    <input type="hidden" name="_captcha" value="false">
+    <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="fb-err" id="fb-err">That didn't send. Check your connection and try again, or email hello@kezline.com.</p>
+    <button class="btn btn-gold send" type="submit">Request a spot</button>
+  </form>
+  <div class="fb-done" id="fb-done" role="status">
+    <h2>You're on the list, commander.</h2>
+    <p>We'll add your Google Play email to the test and send you the link. Check your inbox, and your spam folder, in the next day or two.</p>
+  </div>
+
+  <a class="back" href="/">&larr; Back to kezline.com</a>
+</main>
+<script>
+{
+  const form = document.getElementById('fb'), done = document.getElementById('fb-done'), err = document.getElementById('fb-err');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    err.style.display = 'none';
+    const btn = form.querySelector('.send'); btn.disabled = true; btn.textContent = 'Sending\u2026';
+    const data = Object.fromEntries(new FormData(form));
+    try {
+      const r = await fetch('https://formsubmit.co/ajax/hello@kezline.com', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) });
+      const j = await r.json();
+      if (String(j.success) !== 'true') throw new Error(j.message || 'failed');
+      form.style.display = 'none'; done.style.display = 'block';
+      if (typeof gtag === 'function') gtag('event', 'tester_signup', { country: data.country });
+    } catch (x) {
+      err.style.display = 'block'; btn.disabled = false; btn.textContent = 'Request a spot';
+    }
+  });
+}
+</script>
+<div class="cookie-note" id="cookie-note" role="dialog" aria-label="Cookies" hidden>
+  <p>kezline.com uses Google Analytics cookies to count visits. <a href="/privacy#analytics">Details</a></p>
+  <div class="cookie-btns"><button type="button" data-c="no">Decline</button><button type="button" data-c="yes" class="on">Accept</button></div>
+</div>
+<script>
+{
+  const box = document.getElementById('cookie-note');
+  let seen = null; try { seen = localStorage.getItem('kz-consent'); } catch (e) {}
+  if (!seen) box.hidden = false;
+  box.querySelectorAll('button').forEach((b) => b.addEventListener('click', () => {
+    const yes = b.dataset.c === 'yes';
+    try { localStorage.setItem('kz-consent', yes ? 'yes' : 'no'); } catch (e) {}
+    gtag('consent', 'update', {analytics_storage: yes ? 'granted' : 'denied'});
+    box.hidden = true;
+  }));
+}
+</script>
+</body>
+</html>

@@ -890,3 +890,6 @@ details p { color: var(--muted); padding-bottom: 14px; max-width: 64ch; }
 .cookie-btns button { font: 700 14px var(--ui); letter-spacing: 0.06em; text-transform: uppercase; padding: 9px 18px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--cream); cursor: pointer; }
 .cookie-btns button.on { background: var(--kez); border-color: var(--kez); color: #0b0c0a; }
 @media (max-width: 520px) { .cookie-note { left: 12px; right: 12px; bottom: 12px; max-width: none; } }
+
+.notify-alt { margin: 4px 0 16px; font-size: 0.95rem; }
+.notify-alt a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
