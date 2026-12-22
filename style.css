@@ -381,7 +381,7 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 .side-body p:last-child { color: var(--muted); font-size: 16px; line-height: 1.5; margin: 0 auto; max-width: none; text-wrap: balance; }
 .units {
   list-style: none; margin: 22px 18px 20px; padding: 18px 6px 12px;
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px 6px;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 6px;  /* three across; a short last row sits in the middle */
   border-radius: 16px;
   background: radial-gradient(ellipse 80% 70% at 50% 85%, color-mix(in srgb, var(--c) 20%, transparent), transparent 70%), rgba(255, 255, 255, 0.025);
   border-top: 1px solid color-mix(in srgb, var(--c) 30%, transparent);
@@ -391,7 +391,7 @@ h2.one-line { white-space: nowrap; font-size: clamp(26px, 3.9vw, 48px); }
 .units.units-air { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 10px; padding-top: 14px; }
 .units li.air img, .units-air li:first-child img { animation: hover-air 3.4s ease-in-out infinite; }
 @keyframes hover-air { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-.units li { position: relative; text-align: center; cursor: default; outline-offset: 6px; }
+.units li { flex: 0 0 calc((100% - 12px) / 3); min-width: 0; position: relative; text-align: center; cursor: default; outline-offset: 6px; }
 .units img { width: 100%; height: 72px; object-fit: contain; object-position: 50% 100%; margin: 0 auto 8px; filter: drop-shadow(0 8px 8px rgba(0, 0, 0, 0.6)); transition: transform 0.2s ease; }
 .units span { display: block; font-size: 13px; color: #fff; white-space: nowrap; letter-spacing: 0.01em; }
 .units li img { transform-origin: 50% 100%; }
@@ -928,3 +928,9 @@ details p { color: var(--muted); padding-bottom: 14px; max-width: 64ch; }
 
 .notify-alt { margin: 4px 0 16px; font-size: 0.95rem; }
 .notify-alt a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
+/* It never stands still: a loop of a real base, framed like the other screens */
+.alive { padding: 84px 0 30px; }
+.alive .lede { max-width: none; }
+.alive-screen { margin: 30px 0 34px; border: 1px solid rgba(255, 209, 77, 0.35); border-radius: 14px; overflow: hidden; background: #0b0c0a; box-shadow: 0 30px 70px rgba(0, 0, 0, 0.6), 0 0 60px rgba(153, 245, 54, 0.08); }
+.alive-screen video { display: block; width: 100%; height: auto; }
